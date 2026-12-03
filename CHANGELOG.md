@@ -1,3 +1,18 @@
+# [2.7.0](https://github.com/hisptz/caps-app/compare/v2.6.2...v2.7.0) (2026-12-03)
+
+### Bug Fixes
+
+- add configuration form for prediction-poll pipeline steps ([#16](https://github.com/hisptz/caps-app/issues/16)) ([e0f07fc](https://github.com/hisptz/caps-app/commit/e0f07fc2ffb32358761ea6777f6b14a27a023d41))
+- add searchable select fields and improve filtering options across components ([2ef9683](https://github.com/hisptz/caps-app/commit/2ef96833b83a117377362577b79bc3b10086c42d))
+- improve handlers within CAPS ([#24](https://github.com/hisptz/caps-app/issues/24)) ([410bf92](https://github.com/hisptz/caps-app/commit/410bf92fc8a57682bf5dadcdcf80237ffa7536e0))
+- update training period handling and improve UI for relative periods ([83483bb](https://github.com/hisptz/caps-app/commit/83483bb9662008afae7ae8649dd9fbc2bbe25eb6))
+
+### Features
+
+- add support for generic form handlers and open climate service pipeline support ([#22](https://github.com/hisptz/caps-app/issues/22)) ([b75e6b7](https://github.com/hisptz/caps-app/commit/b75e6b70ee0426c0001bb1dd59065656f00246c6))
+- Support for notification trigger and pushing data to other instances ([#14](https://github.com/hisptz/caps-app/issues/14)) ([c4f0612](https://github.com/hisptz/caps-app/commit/c4f06121c92a9e8d4eb8102d82a29dfd94d0c2cf))
+- Workflow support ([#20](https://github.com/hisptz/caps-app/issues/20)) ([e3adfd5](https://github.com/hisptz/caps-app/commit/e3adfd5027f0d8912097f8cab6eb6698489c583f))
+
 ## [2.6.2](https://github.com/hisptz/caps-app/compare/v2.6.1...v2.6.2) (2026-11-25)
 
 ### Bug Fixes
