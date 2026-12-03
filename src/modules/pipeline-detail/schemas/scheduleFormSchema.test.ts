@@ -186,6 +186,23 @@ describe('buildScheduleFormDefaults', () => {
         })
     })
 
+    it("keeps a relative step's offset for a new schedule", () => {
+        const relativeStep: PipelineStep = {
+            ...predictionStep,
+            handlerConfig: {
+                ...predictionStep.handlerConfig,
+                period: { periodOffset: 4, numberOfPeriodsToGenerate: 6 },
+            },
+        }
+        const defaults = buildScheduleFormDefaults(
+            [relativeStep],
+            [predictionHandler]
+        )
+        expect(defaults.stepContexts?.['step-p']).toEqual({
+            period: { periodOffset: 4, numberOfPeriodsToGenerate: 6 },
+        })
+    })
+
     it('leaves a pull step without a period, so it follows edits to the step', () => {
         const pullHandler: HandlerDescriptor = {
             ...predictionHandler,

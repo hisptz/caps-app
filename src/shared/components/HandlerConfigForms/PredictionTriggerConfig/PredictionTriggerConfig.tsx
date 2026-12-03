@@ -119,7 +119,7 @@ export function PredictionTriggerConfig({
                     </div>
 
                     <FormSection title={i18n.t('Training period')} tight>
-                        <TrainingPeriodFields setup={setup} />
+                        <TrainingPeriodFields setup={setup} rolling />
                     </FormSection>
 
                     <PredictionSetupSummary setup={setup} />

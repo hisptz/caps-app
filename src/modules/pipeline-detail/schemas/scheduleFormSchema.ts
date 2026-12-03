@@ -101,10 +101,17 @@ function withRollingPredictionPeriods(
             continue
         }
         const period = (context.period ?? {}) as Record<string, unknown>
+        const stepOffset = (
+            step.handlerConfig?.period as Record<string, unknown> | undefined
+        )?.periodOffset
         result[step.id] = {
             ...context,
             period: {
-                periodOffset: 1,
+                // A relative step keeps its offset; a fixed one starts on the latest period.
+                periodOffset:
+                    typeof stepOffset === 'number' && stepOffset >= 1
+                        ? stepOffset
+                        : 1,
                 numberOfPeriodsToGenerate:
                     period.numberOfPeriodsToGenerate ??
                     DEFAULT_PERIODS_TO_GENERATE,

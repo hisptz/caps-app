@@ -4,6 +4,7 @@ import { InputField, SimpleSingleSelectField } from '@dhis2/ui'
 import React, { useMemo, useState } from 'react'
 import { useController } from 'react-hook-form'
 import { get, set } from '../configHelpers'
+import { ConfigLabeledControl } from '../ConfigLabeledControl'
 import {
     lastCompletePeriodId,
     periodIdAtOffset,
@@ -11,14 +12,23 @@ import {
 import {
     formSectionGrids,
     SearchableSimpleSelectField,
+    SegmentedControl,
 } from '@/shared/components/ui/FormPrimitives'
 import type { PredictionSetup } from '@/shared/types/caps'
 
 export interface TrainingPeriodFieldsProps {
     setup: PredictionSetup
     name?: string
+    /** Offer an end period relative to the current period, recomputed on every run. */
     rolling?: boolean
 }
+
+type EndMode = 'fixed' | 'relative'
+
+const END_MODE_OPTIONS = [
+    { value: 'fixed', label: i18n.t('Fixed period') },
+    { value: 'relative', label: i18n.t('Relative to current period') },
+] as const
 
 /** Offset of the latest complete period: 1 = the one before the current period. */
 const LATEST_OFFSET = 1
@@ -82,12 +92,15 @@ export function TrainingPeriodFields({
     const latestYear = Number(latestId.slice(0, 4))
     const period = (field.value ?? null) as Record<string, unknown> | null
     const periodOffset = period?.periodOffset
-    const isRelative = rolling && typeof periodOffset === 'number'
-    const endPeriod: string = isRelative
+    const hasOffset = typeof periodOffset === 'number'
+    const mode: EndMode = rolling && hasOffset ? 'relative' : 'fixed'
+    const storedEnd = get(field.value, 'endPeriod')
+    // Without the relative option an offset still shows the period it resolves to today.
+    const endPeriod: string = hasOffset
         ? periodIdAtOffset(setup.periodType, periodOffset)
-        : get(field.value, 'endPeriod')
+        : storedEnd
     const [offsetDraft, setOffsetDraft] = useState(() =>
-        typeof periodOffset === 'number' ? String(periodOffset) : ''
+        hasOffset ? String(periodOffset) : String(LATEST_OFFSET)
     )
     const [year, setYear] = useState(() => {
         const stored = Number(endPeriod.slice(0, 4))
@@ -95,24 +108,11 @@ export function TrainingPeriodFields({
     })
 
     const fromName = usePeriodName(setup.startPeriod, setup.periodType)
-    const latestName = usePeriodName(latestId, setup.periodType)
     const endName = usePeriodName(endPeriod || null, setup.periodType)
-    const options = useMemo(() => {
-        const periods = periodOptions(setup.periodType, year)
-        if (!rolling) {
-            return periods
-        }
-        return periods.map((option) =>
-            option.value === latestId
-                ? {
-                      ...option,
-                      label: i18n.t('{{period}} (latest)', {
-                          period: option.label,
-                      }),
-                  }
-                : option
-        )
-    }, [setup.periodType, year, rolling, latestId])
+    const options = useMemo(
+        () => periodOptions(setup.periodType, year),
+        [setup.periodType, year]
+    )
     const years = useMemo(
         () =>
             Array.from({ length: YEARS_BACK }, (_, index) => {
@@ -121,21 +121,33 @@ export function TrainingPeriodFields({
             }),
         [latestYear]
     )
+    const numberOfPeriodsToGenerate = period?.numberOfPeriodsToGenerate
 
-    function handleEndChange(selected: string): void {
-        if (!rolling) {
-            field.onChange(set(field.value, 'endPeriod', selected))
+    function handleModeChange(next: EndMode): void {
+        if (next === mode) {
             return
         }
-        const numberOfPeriodsToGenerate = period?.numberOfPeriodsToGenerate
-        if (selected === latestId) {
-            setOffsetDraft(String(LATEST_OFFSET))
+        if (next === 'relative') {
+            const offset = Number(offsetDraft)
+            const valid = Number.isInteger(offset) && offset >= LATEST_OFFSET
+            if (!valid) {
+                setOffsetDraft(String(LATEST_OFFSET))
+            }
+            field.onChange({
+                periodOffset: valid ? offset : LATEST_OFFSET,
+                numberOfPeriodsToGenerate,
+            })
+            return
         }
-        field.onChange(
-            selected === latestId
-                ? { periodOffset: LATEST_OFFSET, numberOfPeriodsToGenerate }
-                : { endPeriod: selected, numberOfPeriodsToGenerate }
+        const fixedEnd = endPeriod || latestId
+        setYear(
+            Math.min(Number(fixedEnd.slice(0, 4)) || latestYear, latestYear)
         )
+        field.onChange({ endPeriod: fixedEnd, numberOfPeriodsToGenerate })
+    }
+
+    function handleEndChange(selected: string): void {
+        field.onChange({ endPeriod: selected, numberOfPeriodsToGenerate })
     }
 
     function handleOffsetChange(value: string): void {
@@ -144,37 +156,40 @@ export function TrainingPeriodFields({
         if (!Number.isInteger(offset) || offset < LATEST_OFFSET) {
             return
         }
-        field.onChange({
-            periodOffset: offset,
-            numberOfPeriodsToGenerate: period?.numberOfPeriodsToGenerate,
-        })
-        const endYear = Number(
-            periodIdAtOffset(setup.periodType, offset).slice(0, 4)
-        )
-        if (endYear > 0) {
-            setYear(endYear)
-        }
+        field.onChange({ periodOffset: offset, numberOfPeriodsToGenerate })
     }
 
     const offsetIsValid =
         Number.isInteger(Number(offsetDraft)) &&
         Number(offsetDraft) >= LATEST_OFFSET
-
-    let endHelpText = i18n.t('Last period of the training data.')
-    if (rolling) {
-        endHelpText = isRelative
-            ? i18n.t(
-                  'Moves with each run. A run today trains up to {{period}}.',
-                  { period: endName }
-              )
-            : i18n.t(
-                  'Every run trains up to this period. Pick {{latest}} to move forward with each run.',
-                  { latest: latestName }
-              )
-    }
+    const unitLabel =
+        setup.periodType === 'week'
+            ? i18n.t('Weeks back from the current week')
+            : i18n.t('Months back from the current month')
 
     return (
         <>
+            {rolling && (
+                <ConfigLabeledControl
+                    label={i18n.t('Training data ends on')}
+                    helpText={
+                        mode === 'relative'
+                            ? i18n.t(
+                                  'Moves forward with each run. A run today trains up to {{period}}.',
+                                  { period: endName }
+                              )
+                            : i18n.t('Every run trains up to the same period.')
+                    }
+                >
+                    <SegmentedControl
+                        name="training-period-end-mode"
+                        value={mode}
+                        options={END_MODE_OPTIONS}
+                        onChange={handleModeChange}
+                        aria-label={i18n.t('Training data ends on')}
+                    />
+                </ConfigLabeledControl>
+            )}
             <div className={formSectionGrids.grid2}>
                 <InputField
                     label={i18n.t('From')}
@@ -183,46 +198,9 @@ export function TrainingPeriodFields({
                     disabled
                     onChange={() => undefined}
                 />
-                <div
-                    style={{
-                        display: 'flex',
-                        gap: 8,
-                        alignItems: 'flex-start',
-                    }}
-                >
-                    <div style={{ width: 96 }}>
-                        <SimpleSingleSelectField
-                            label={i18n.t('Year')}
-                            name="trainingPeriodYear"
-                            value={String(year)}
-                            options={years}
-                            onChange={(selected: string) =>
-                                setYear(Number(selected))
-                            }
-                        />
-                    </div>
-                    <div style={{ flex: 1 }}>
-                        <SearchableSimpleSelectField
-                            label={i18n.t('To')}
-                            required
-                            name="trainingPeriodEnd"
-                            value={endPeriod || undefined}
-                            options={options}
-                            error={!!fieldState.error}
-                            helpText={endHelpText}
-                            onChange={handleEndChange}
-                        />
-                    </div>
-                </div>
-            </div>
-            <div className={formSectionGrids.grid2}>
-                {isRelative && (
+                {mode === 'relative' ? (
                     <InputField
-                        label={
-                            setup.periodType === 'week'
-                                ? i18n.t('Weeks back from the current week')
-                                : i18n.t('Months back from the current month')
-                        }
+                        label={unitLabel}
                         type="number"
                         min={String(LATEST_OFFSET)}
                         step="1"
@@ -239,7 +217,43 @@ export function TrainingPeriodFields({
                         )}
                         onChange={({ value: v }) => handleOffsetChange(v ?? '')}
                     />
+                ) : (
+                    <div
+                        style={{
+                            display: 'flex',
+                            gap: 8,
+                            alignItems: 'flex-start',
+                        }}
+                    >
+                        <div style={{ width: 96 }}>
+                            <SimpleSingleSelectField
+                                label={i18n.t('Year')}
+                                name="trainingPeriodYear"
+                                value={String(year)}
+                                options={years}
+                                onChange={(selected: string) =>
+                                    setYear(Number(selected))
+                                }
+                            />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <SearchableSimpleSelectField
+                                label={i18n.t('To')}
+                                required
+                                name="trainingPeriodEnd"
+                                value={endPeriod || undefined}
+                                options={options}
+                                error={!!fieldState.error}
+                                helpText={i18n.t(
+                                    'Last period of the training data.'
+                                )}
+                                onChange={handleEndChange}
+                            />
+                        </div>
+                    </div>
                 )}
+            </div>
+            <div className={formSectionGrids.grid2}>
                 <InputField
                     label={i18n.t('Number of periods to generate')}
                     type="number"

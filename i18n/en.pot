@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-23T14:51:44.733Z\n"
-"PO-Revision-Date: 2026-11-23T14:51:44.733Z\n"
+"POT-Creation-Date: 2026-12-03T10:33:30.238Z\n"
+"PO-Revision-Date: 2026-12-03T10:33:30.241Z\n"
 
 msgid "Enter a valid HTTP or HTTPS URL."
 msgstr "Enter a valid HTTP or HTTPS URL."
@@ -4853,33 +4853,29 @@ msgstr "Level {{level}}"
 msgid "Organisation unit level"
 msgstr "Organisation unit level"
 
-msgid "{{period}} (latest)"
-msgstr "{{period}} (latest)"
+msgid "Fixed period"
+msgstr "Fixed period"
 
-msgid "Last period of the training data."
-msgstr "Last period of the training data."
-
-msgid "Moves with each run. A run today trains up to {{period}}."
-msgstr "Moves with each run. A run today trains up to {{period}}."
-
-msgid ""
-"Every run trains up to this period. Pick {{latest}} to move forward with "
-"each run."
-msgstr ""
-"Every run trains up to this period. Pick {{latest}} to move forward with "
-"each run."
-
-msgid "First period of the training data."
-msgstr "First period of the training data."
-
-msgid "Year"
-msgstr "Year"
+msgid "Relative to current period"
+msgstr "Relative to current period"
 
 msgid "Weeks back from the current week"
 msgstr "Weeks back from the current week"
 
 msgid "Months back from the current month"
 msgstr "Months back from the current month"
+
+msgid "Training data ends on"
+msgstr "Training data ends on"
+
+msgid "Moves forward with each run. A run today trains up to {{period}}."
+msgstr "Moves forward with each run. A run today trains up to {{period}}."
+
+msgid "Every run trains up to the same period."
+msgstr "Every run trains up to the same period."
+
+msgid "First period of the training data."
+msgstr "First period of the training data."
 
 msgid "Enter a whole number of 1 or more."
 msgstr "Enter a whole number of 1 or more."
@@ -4890,6 +4886,12 @@ msgid ""
 msgstr ""
 "1 ends on the last complete period. Use a higher number to leave out recent "
 "periods whose data is not fully imported yet."
+
+msgid "Year"
+msgstr "Year"
+
+msgid "Last period of the training data."
+msgstr "Last period of the training data."
 
 msgid "Number of periods to generate"
 msgstr "Number of periods to generate"
