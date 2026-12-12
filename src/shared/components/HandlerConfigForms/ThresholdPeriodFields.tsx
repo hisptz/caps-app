@@ -33,9 +33,10 @@ export function ThresholdPeriodFields(): React.ReactElement {
     const { control } = useFormContext<PipelineStepFormWithHandlerValues>()
 
     const yearOptions = useMemo(() => {
-        const currentYear = new Date().getFullYear()
+        // Start one year ahead so thresholds can be generated for next year.
+        const firstYear = new Date().getFullYear() + 1
         return Array.from({ length: YEAR_OPTIONS_COUNT }, (_, i) => {
-            const year = String(currentYear - i)
+            const year = String(firstYear - i)
             return { label: year, value: year }
         })
     }, [])

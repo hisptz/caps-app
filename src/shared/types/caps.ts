@@ -8,6 +8,7 @@ export interface Evaluation {
     periodType: string | null
     created: string | null
     predictionSetupId: number | null
+    predictionSetupName?: string | null
 }
 
 export interface CovariateSource {

@@ -67,7 +67,9 @@ export function EvaluationSelector({
             label={i18n.t('Evaluations')}
             required
             filterable
-            filterPlaceholder={i18n.t('Search by evaluation or model name')}
+            filterPlaceholder={i18n.t(
+                'Search by evaluation or prediction setup name'
+            )}
             noMatchText={i18n.t('No evaluations match')}
             helpText={i18n.t(
                 'Only evaluations with a prediction setup are listed.'
@@ -88,7 +90,11 @@ export function EvaluationSelector({
                 <SingleSelectOption
                     key={evaluation.id}
                     value={String(evaluation.id)}
-                    label={`${evaluation.name} — ${evaluation.modelDisplayName}`}
+                    label={
+                        evaluation.predictionSetupName
+                            ? `${evaluation.name} — ${evaluation.predictionSetupName}`
+                            : evaluation.name
+                    }
                 />
             ))}
         </SingleSelectField>
