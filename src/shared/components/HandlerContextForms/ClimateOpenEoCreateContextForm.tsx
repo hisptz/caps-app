@@ -15,6 +15,7 @@ import {
     getDatasetTemporalExtent,
     type HandlerPeriodType,
     normalizeDatasetPeriodType,
+    stepPeriodTypesFor,
 } from '../HandlerConfigForms/ClimateOpenEoCreateConfig/utils/climateDatasetPeriodUtils'
 import {
     describePeriod,
@@ -301,7 +302,7 @@ export function ClimateOpenEoCreateContextForm({
         normalizeDatasetPeriodType(
             stepPeriod?.periodType as string | undefined
         ) ??
-        normalizeDatasetPeriodType(dataset?.periodType) ??
+        stepPeriodTypesFor(dataset?.periodType).fallback ??
         'monthly'
     const source: PeriodSource =
         value?.period === undefined

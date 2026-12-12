@@ -70,7 +70,9 @@ export function CreateIngestionModal({
     const rootError = form.formState.errors.root?.message
 
     const templateOptions = templates.map((t) => ({
-        label: `${t.name} (${capitalize(t.period_type)})`,
+        label: t.period_type?.trim()
+            ? `${t.name} (${capitalize(t.period_type)})`
+            : t.name,
         value: t.id,
     }))
 

@@ -13,11 +13,20 @@ import { uniqBy } from 'lodash-es'
 import React, { useMemo, useState } from 'react'
 import { Controller, useFormContext, useWatch } from 'react-hook-form'
 import { useClimateDataSourcesQuery } from '@/modules/climate-data/hooks/useClimateDataSourcesQuery'
+import { toPeriodType } from '@/modules/climate-data/utils/periodScope'
 import {
     getTemplateTemporalExtent,
     isFutureTemplate,
 } from '@/modules/climate-data/utils/template'
 import { SingleSelectControl } from '@/shared/components/ui/FormPrimitives'
+
+/**
+ * Geoservice period types with no DHIS2 equivalent (dekadal, climatology, blank) fall back
+ * to day periods: ingestion only sends the range's start and end dates.
+ */
+function pickerPeriodType(periodType: string | null | undefined) {
+    return toPeriodType(periodType ?? '') ?? 'DAILY'
+}
 
 export function IngestionPeriodSelector() {
     const [year, setYear] = useState<number>(new Date().getFullYear())
@@ -41,10 +50,7 @@ export function IngestionPeriodSelector() {
             calendar: 'gregory',
             year,
             yearsCount: 10,
-            periodType:
-                selectedDataSource.period_type.toUpperCase() as unknown as Parameters<
-                    typeof generateFixedPeriods
-                >[0]['periodType'],
+            periodType: pickerPeriodType(selectedDataSource.period_type),
         })
         const selectedPeriods = (getValues('periodIds') || []).map(
             (periodId: string) =>

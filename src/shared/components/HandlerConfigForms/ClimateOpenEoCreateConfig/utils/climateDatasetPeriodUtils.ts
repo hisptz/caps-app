@@ -29,6 +29,29 @@ export function normalizeDatasetPeriodType(
     return undefined
 }
 
+/**
+ * Period types the climate step can deliver from a dataset, finest first, and the one it
+ * starts on. Daily data adds up to weeks and months; dekads roll up to months (exact: three
+ * dekads tile a month) or weeks, starting on months. Empty for anything else.
+ */
+export function stepPeriodTypesFor(datasetPeriodType: string | undefined): {
+    options: HandlerPeriodType[]
+    fallback?: HandlerPeriodType
+} {
+    if (datasetPeriodType?.toLowerCase() === 'dekadal') {
+        return { options: ['weekly', 'monthly'], fallback: 'monthly' }
+    }
+    const own = normalizeDatasetPeriodType(datasetPeriodType)
+    if (!own) {
+        return { options: [] }
+    }
+    const all: HandlerPeriodType[] = ['daily', 'weekly', 'monthly']
+    return {
+        options: own === 'weekly' ? ['weekly'] : all.slice(all.indexOf(own)),
+        fallback: own,
+    }
+}
+
 export function getDatasetTemporalExtent(
     dataset:
         | {

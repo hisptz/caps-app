@@ -426,7 +426,13 @@ export type StacCollection = {
     }
     'cube:dimensions'?: Record<
         string,
-        { type: string; extent?: unknown[]; step?: string | number | null }
+        {
+            type: string
+            extent?: unknown[]
+            step?: string | number | null
+            /** Listed when there is no step, e.g. for dekads. */
+            values?: unknown[]
+        }
     >
     'cube:variables'?: Record<
         string,
@@ -458,7 +464,7 @@ export type ClimateCollection = {
     variable?: string
     units?: string
     variables: Array<{ name: string; unit?: string; standardName?: string }>
-    /** Derived from the temporal step: daily, weekly, monthly…, or irregular (e.g. dekadal). */
+    /** Derived from the temporal step: daily, weekly, monthly…, dekadal, or irregular. */
     periodType?: string
     extent: { temporal: ClimateTemporalExtent; bbox?: number[] }
     providers: Array<{ name: string; url?: string }>
