@@ -52,6 +52,52 @@ describe('normalizeThresholdConfigForLoad', () => {
     })
 })
 
+describe('relative years', () => {
+    const base = {
+        orgUnit: { levels: [3] },
+        dataElementIds: ['DE1'],
+        outputDataElementId: 'OUT1',
+    }
+
+    it('keeps a relative year and drops any stale fixed years', () => {
+        const result = normalizeThresholdConfigForLoad({
+            ...base,
+            period: {
+                mode: 'relative',
+                yearOffset: 1,
+                years: ['2024'],
+                periodType: 'Weekly',
+            },
+        })
+        expect(result.period).toEqual({
+            mode: 'relative',
+            yearOffset: 1,
+            yearsToInclude: 5,
+            periodType: 'Weekly',
+        })
+    })
+
+    it('falls back to this year for an out-of-range offset', () => {
+        const result = normalizeThresholdConfigForLoad({
+            ...base,
+            period: { mode: 'relative', yearOffset: 4, periodType: 'Monthly' },
+        })
+        expect((result.period as { yearOffset: number }).yearOffset).toBe(0)
+    })
+
+    it('loads a config saved without mode as fixed years', () => {
+        const result = normalizeThresholdConfigForLoad({
+            ...base,
+            period: { years: ['2026'], periodType: 'Monthly' },
+        })
+        expect(result.period).toEqual({
+            years: ['2026'],
+            yearsToInclude: 5,
+            periodType: 'Monthly',
+        })
+    })
+})
+
 describe('emitThresholdConfig', () => {
     it('strips batch fields in single mode', () => {
         const emitted = emitThresholdConfig(

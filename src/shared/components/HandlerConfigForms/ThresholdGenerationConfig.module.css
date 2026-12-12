@@ -4,6 +4,15 @@
 
 .periodYearsBlock {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.periodHint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--colors-grey700, #4a5768);
 }
 
 .repeatableList {
