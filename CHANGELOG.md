@@ -1,3 +1,9 @@
+## [2.7.2](https://github.com/hisptz/caps-app/compare/v2.7.1...v2.7.2) (2026-12-12)
+
+### Bug Fixes
+
+- enhance period type handling and improve dataset selection logic ([92e9d07](https://github.com/hisptz/caps-app/commit/92e9d07479a3f5435dffa9a1c9e81f50411e6ae5))
+
 ## [2.7.1](https://github.com/hisptz/caps-app/compare/v2.7.0...v2.7.1) (2026-12-12)
 
 ### Bug Fixes
