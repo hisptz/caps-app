@@ -36,10 +36,34 @@ import type { OrgUnitConfig as ThresholdOrgUnitConfig } from '@/modules/org-unit
 
 export type { ThresholdOrgUnitConfig }
 
+/**
+ * Mirrors caps-engine thresholdPeriodSchema: a fixed list of years (saved without `mode`
+ * before relative years existed), or one year counted from the run date.
+ */
 export type ThresholdPeriodConfig = {
-    years: string[]
+    mode?: 'fixed' | 'relative'
+    years?: string[]
+    yearOffset?: number
     periodType: ThresholdPeriodType
     yearsToInclude?: number
+}
+
+/** Mirrors caps-engine MIN_YEAR_OFFSET / MAX_YEAR_OFFSET */
+export const MIN_YEAR_OFFSET = -5
+export const MAX_YEAR_OFFSET = 1
+
+/** Years counted from the run date, as offered in forms. */
+export const RELATIVE_YEAR_OPTIONS: Array<{ value: number; label: string }> = [
+    { value: -1, label: i18n.t('Last year') },
+    { value: 0, label: i18n.t('This year') },
+    { value: 1, label: i18n.t('Next year') },
+]
+
+export function relativeYearLabel(offset: number): string {
+    return (
+        RELATIVE_YEAR_OPTIONS.find((o) => o.value === offset)?.label ??
+        i18n.t('{{count}} years ago', { count: -offset })
+    )
 }
 
 export type ThresholdGenerationConfig = {

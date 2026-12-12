@@ -2,8 +2,8 @@ import i18n from '@dhis2/d2-i18n'
 import { Button, IconAdd16, IconCross16, NoticeBox } from '@dhis2/ui'
 import React, { useEffect } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
+import { DataCheckPeriodFields } from './DataCheckPeriodFields'
 import { DataElementSelector } from './DataElementSelector'
-import { PullPeriodFields } from './Dhis2InstancePullConfig/PullPeriodFields'
 import { OrganisationUnitConfigSection } from './OrganisationUnitConfigSection'
 import type { PipelineStepFormWithHandlerValues } from '@/modules/pipeline-detail/schemas/stepFormSchema'
 import { FormSection } from '@/shared/components/ui/FormPrimitives'
@@ -140,11 +140,11 @@ export function Dhis2DataCheckConfig({
             <FormSection
                 title={i18n.t('Which periods')}
                 description={i18n.t(
-                    'Usually the last full month, so each run checks the month that just ended.'
+                    'Usually the last full month, so each run checks the month that just ended. Use Whole year to check a full calendar year, e.g. before generating thresholds.'
                 )}
                 tight
             >
-                <PullPeriodFields name="handlerConfig.period" />
+                <DataCheckPeriodFields name="handlerConfig.period" />
             </FormSection>
 
             <NoticeBox title={i18n.t('What it reports')}>

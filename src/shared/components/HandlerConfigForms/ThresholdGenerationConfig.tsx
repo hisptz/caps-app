@@ -39,9 +39,9 @@ function ensureEditableLists(
         typeof next.period === 'object' && next.period !== null
             ? { ...(next.period as Record<string, unknown>) }
             : {}
-    const years = Array.isArray(period.years) ? [...period.years] : []
-    if (years.length === 0) {
-        period.years = ['']
+    if (period.mode !== 'relative') {
+        const years = Array.isArray(period.years) ? [...period.years] : []
+        period.years = years.length === 0 ? [''] : years
     }
     next.period = period
 

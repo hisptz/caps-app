@@ -3,6 +3,8 @@ import {
     DEFAULT_AGGREGATION_TYPE,
     DEFAULT_CALCULATION_METHOD,
     DEFAULT_YEARS_TO_INCLUDE,
+    MAX_YEAR_OFFSET,
+    MIN_YEAR_OFFSET,
     type CalculationMethod,
     type ThresholdOutputMode,
     type ThresholdOutputSpec,
@@ -66,6 +68,15 @@ function normalizeYears(raw: unknown): string[] {
     return raw.map((y) => String(y).trim()).filter((y) => y.length > 0)
 }
 
+function normalizeYearOffset(raw: unknown): number | undefined {
+    return typeof raw === 'number' &&
+        Number.isInteger(raw) &&
+        raw >= MIN_YEAR_OFFSET &&
+        raw <= MAX_YEAR_OFFSET
+        ? raw
+        : undefined
+}
+
 function normalizeOutputs(raw: unknown): ThresholdOutputSpec[] {
     if (!Array.isArray(raw)) {
         return []
@@ -115,6 +126,8 @@ export function normalizeThresholdConfigForLoad(
 
     const periodType = normalizePeriodType(periodRaw.periodType)
     const years = normalizeYears(periodRaw.years)
+    const yearOffset = normalizeYearOffset(periodRaw.yearOffset)
+    const isRelative = periodRaw.mode === 'relative'
     const yearsToInclude =
         typeof periodRaw.yearsToInclude === 'number' &&
         Number.isInteger(periodRaw.yearsToInclude) &&
@@ -142,7 +155,9 @@ export function normalizeThresholdConfigForLoad(
     const normalized: Record<string, unknown> = {
         orgUnit,
         period: {
-            years,
+            ...(isRelative
+                ? { mode: 'relative', yearOffset: yearOffset ?? 0 }
+                : { years }),
             yearsToInclude,
             ...(periodType ? { periodType } : {}),
         },
