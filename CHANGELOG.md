@@ -1,3 +1,10 @@
+## [2.7.1](https://github.com/hisptz/caps-app/compare/v2.7.0...v2.7.1) (2026-12-12)
+
+### Bug Fixes
+
+- implement relative year selection and enhance data check period fields ([c145981](https://github.com/hisptz/caps-app/commit/c145981358bdc46f4e4d94356dad5c20b7c42fdb))
+- update translation strings and improve evaluation selector for clarity ([7b65c92](https://github.com/hisptz/caps-app/commit/7b65c92053f5885c4fe128f6731cd60a6d32969a))
+
 # [2.7.0](https://github.com/hisptz/caps-app/compare/v2.6.2...v2.7.0) (2026-12-03)
 
 ### Bug Fixes
