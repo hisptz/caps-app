@@ -146,6 +146,27 @@ describe('toClimateCollection', () => {
         expect(toClimateCollection(collection).periodType).toBe('irregular')
     })
 
+    it('recognises dekads from the timestamps listed without a step', () => {
+        const withValues = (values: string[]) => ({
+            ...chirps,
+            'cube:dimensions': { t: { type: 'temporal', step: null, values } },
+        })
+        expect(
+            toClimateCollection(
+                withValues([
+                    '2026-01-01T00:00:00Z',
+                    '2026-01-11T00:00:00Z',
+                    '2026-01-21T00:00:00Z',
+                ])
+            ).periodType
+        ).toBe('dekadal')
+        expect(
+            toClimateCollection(
+                withValues(['2026-01-01T00:00:00Z', '2026-02-01T00:00:00Z'])
+            ).periodType
+        ).toBe('irregular')
+    })
+
     it('prefers the rendered variable over the first one', () => {
         const collection: StacCollection = {
             ...chirps,

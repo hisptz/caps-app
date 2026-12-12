@@ -21,6 +21,7 @@ import {
     getDatasetTemporalExtent,
     type HandlerPeriodType,
     normalizeDatasetPeriodType,
+    stepPeriodTypesFor,
 } from '../utils/climateDatasetPeriodUtils'
 import {
     type PeriodMode,
@@ -37,9 +38,6 @@ import {
 } from '@/shared/components/ui/FormPrimitives'
 
 const PERIOD_FIELD = 'handlerConfig.period'
-
-/** Finest first: a dataset can give its own period type or any coarser one. */
-const PERIOD_TYPES: HandlerPeriodType[] = ['daily', 'weekly', 'monthly']
 
 const PERIOD_TYPE_LABEL: Record<HandlerPeriodType, string> = {
     daily: i18n.t('Daily'),
@@ -305,11 +303,9 @@ export function ClimateDatasetPeriodSelector(): React.ReactElement | null {
     } = useClimateCollectionQuery(engine, datasetId)
 
     const temporalExtent = getDatasetTemporalExtent(dataset)
-    const datasetPeriodType = normalizeDatasetPeriodType(dataset?.periodType)
-    // Open Geo Service adds daily values up to weeks or months, never the other way
-    const periodTypes = datasetPeriodType
-        ? PERIOD_TYPES.slice(PERIOD_TYPES.indexOf(datasetPeriodType))
-        : []
+    // Daily values add up to weeks or months, dekads to months or weeks; never the other way
+    const { options: periodTypes, fallback: datasetPeriodType } =
+        stepPeriodTypesFor(dataset?.periodType)
     const stepPeriodType = normalizeDatasetPeriodType(
         periodTypeField.field.value as string | undefined
     )

@@ -30,8 +30,23 @@ function periodTypeOf(collection: StacCollection): string | undefined {
     if (typeof dimension.step === 'string') {
         return ISO_STEP_PERIOD_TYPE[dimension.step.toUpperCase()]
     }
-    // Geoservice publishes no step for a variable-length cadence such as dekads.
-    return 'irregular'
+    // Geoservice publishes no step for a variable-length cadence such as dekads; it lists
+    // the timestamps instead, and dekads all start on the 1st, 11th or 21st.
+    return isDekadal(dimension.values) ? 'dekadal' : 'irregular'
+}
+
+const DEKAD_START_DAYS = new Set(['01', '11', '21'])
+
+function isDekadal(values: unknown[] | undefined): boolean {
+    const days = (values ?? [])
+        .filter((value): value is string => typeof value === 'string')
+        .map((value) => value.slice(8, 10))
+    return (
+        days.length > 0 &&
+        days.every((day) => DEKAD_START_DAYS.has(day)) &&
+        // A monthly axis also starts on the 1st; dekads visit the 11th or 21st too.
+        days.some((day) => day !== '01')
+    )
 }
 
 /**

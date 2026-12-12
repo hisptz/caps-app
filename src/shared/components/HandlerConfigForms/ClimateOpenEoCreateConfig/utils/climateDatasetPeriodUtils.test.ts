@@ -3,6 +3,7 @@ import {
     getCoverageYearRange,
     normalizeDatasetPeriodType,
     periodOverlapsCoverage,
+    stepPeriodTypesFor,
 } from './climateDatasetPeriodUtils'
 
 describe('climateDatasetPeriodUtils', () => {
@@ -74,5 +75,37 @@ describe('climateDatasetPeriodUtils', () => {
                 { start: '2023-12-15', end: '2024-01-15' }
             )
         ).toBe(false)
+    })
+})
+
+describe('stepPeriodTypesFor', () => {
+    it('rolls daily data up to weeks and months', () => {
+        expect(stepPeriodTypesFor('daily')).toEqual({
+            options: ['daily', 'weekly', 'monthly'],
+            fallback: 'daily',
+        })
+    })
+
+    it('keeps weekly and monthly data at their own period type', () => {
+        expect(stepPeriodTypesFor('weekly')).toEqual({
+            options: ['weekly'],
+            fallback: 'weekly',
+        })
+        expect(stepPeriodTypesFor('monthly')).toEqual({
+            options: ['monthly'],
+            fallback: 'monthly',
+        })
+    })
+
+    it('offers weeks and months for dekads, starting on months', () => {
+        expect(stepPeriodTypesFor('dekadal')).toEqual({
+            options: ['weekly', 'monthly'],
+            fallback: 'monthly',
+        })
+    })
+
+    it('offers nothing for other period types', () => {
+        expect(stepPeriodTypesFor('irregular')).toEqual({ options: [] })
+        expect(stepPeriodTypesFor(undefined)).toEqual({ options: [] })
     })
 })
