@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-12T10:08:42.445Z\n"
-"PO-Revision-Date: 2026-12-12T10:08:42.445Z\n"
+"POT-Creation-Date: 2026-12-14T12:02:23.637Z\n"
+"PO-Revision-Date: 2026-12-14T12:02:23.637Z\n"
 
 msgid "Enter a valid HTTP or HTTPS URL."
 msgstr "Enter a valid HTTP or HTTPS URL."
@@ -1111,11 +1111,8 @@ msgstr "Fails"
 msgid "Either way"
 msgstr "Either way"
 
-msgid "Always start"
-msgstr "Always start"
-
-msgid "Only if…"
-msgstr "Only if…"
+msgid "Needs an engine update"
+msgstr "Needs an engine update"
 
 msgid "{{name}} (in workflow “{{workflow}}”)"
 msgstr "{{name}} (in workflow “{{workflow}}”)"
@@ -1123,26 +1120,32 @@ msgstr "{{name}} (in workflow “{{workflow}}”)"
 msgid "{{name}} (inactive)"
 msgstr "{{name}} (inactive)"
 
-msgid "Identification"
-msgstr "Identification"
-
-msgid "e.g. Notify when alerts raised"
-msgstr "e.g. Notify when alerts raised"
-
-msgid "Start"
-msgstr "Start"
-
-msgid "Which pipeline to connect, and when"
-msgstr "Which pipeline to connect, and when"
-
-msgid "Pipeline to connect"
-msgstr "Pipeline to connect"
+msgid "Nothing"
+msgstr "Nothing"
 
 msgid "No pipelines match"
 msgstr "No pipelines match"
 
-msgid "Connect to it when this pipeline"
-msgstr "Connect to it when this pipeline"
+msgid "Identification"
+msgstr "Identification"
+
+msgid "e.g. Check data before analytics"
+msgstr "e.g. Check data before analytics"
+
+msgid "Connector type"
+msgstr "Connector type"
+
+msgid "How the next pipelines start"
+msgstr "How the next pipelines start"
+
+msgid "Add it as a new connector"
+msgstr "Add it as a new connector"
+
+msgid "Run this connector when “{{name}}”"
+msgstr "Run this connector when “{{name}}”"
+
+msgid "Run this connector when the pipeline"
+msgstr "Run this connector when the pipeline"
 
 msgid "Wait first (minutes)"
 msgstr "Wait first (minutes)"
@@ -1150,33 +1153,49 @@ msgstr "Wait first (minutes)"
 msgid "0 = start right away"
 msgstr "0 = start right away"
 
-msgid "Active"
-msgstr "Active"
+msgid "Start"
+msgstr "Start"
 
-msgid "Off (never starts anything)"
-msgstr "Off (never starts anything)"
+msgid "The pipeline that runs next"
+msgstr "The pipeline that runs next"
 
-msgid "Condition (optional)"
-msgstr "Condition (optional)"
+msgid "Then start"
+msgstr "Then start"
 
-msgid "Decides whether the pipeline starts"
-msgstr "Decides whether the pipeline starts"
+msgid "Condition"
+msgstr "Condition"
 
-msgid "Rule type"
-msgstr "Rule type"
+msgid "The question that picks the path"
+msgstr "The question that picks the path"
 
-msgid "The pipeline starts every time this one finishes as chosen above."
-msgstr "The pipeline starts every time this one finishes as chosen above."
+msgid "Check"
+msgstr "Check"
+
+msgid "What to check"
+msgstr "What to check"
+
+msgid "Data available in DHIS2"
+msgstr "Data available in DHIS2"
+
+msgid "Count reported by a step"
+msgstr "Count reported by a step"
+
+msgid ""
+"Checking DHIS2 directly needs an engine update. Until then, add a Data "
+"check step to “{{name}}” and check the count it reports."
+msgstr ""
+"Checking DHIS2 directly needs an engine update. Until then, add a Data "
+"check step to “{{name}}” and check the count it reports."
 
 msgid "Nothing to check"
 msgstr "Nothing to check"
 
 msgid ""
-"None of this pipeline’s steps report a count to check, so this connector "
-"can only always start."
+"None of this pipeline’s steps report a count to check. Add a step that "
+"does, or use a sequence."
 msgstr ""
-"None of this pipeline’s steps report a count to check, so this connector "
-"can only always start."
+"None of this pipeline’s steps report a count to check. Add a step that "
+"does, or use a sequence."
 
 msgid ""
 "Each condition compares a count from one of this pipeline’s steps in the "
@@ -1200,21 +1219,32 @@ msgstr "Add condition"
 msgid "This rule was written outside the app"
 msgstr "This rule was written outside the app"
 
-msgid ""
-"It is kept as it is when you save. Choosing Always start or Only if… "
-"replaces it."
-msgstr ""
-"It is kept as it is when you save. Choosing Always start or Only if… "
-"replaces it."
+msgid "It is kept as it is when you save."
+msgstr "It is kept as it is when you save."
 
-msgid "Otherwise start (optional)"
-msgstr "Otherwise start (optional)"
+msgid "Replace with step checks"
+msgstr "Replace with step checks"
 
-msgid "Nothing"
-msgstr "Nothing"
+msgid "Paths"
+msgstr "Paths"
 
-msgid "Started instead when the condition is not met. Leave empty to start nothing."
-msgstr "Started instead when the condition is not met. Leave empty to start nothing."
+msgid "Only one path runs"
+msgstr "Only one path runs"
+
+msgid "If yes, start"
+msgstr "If yes, start"
+
+msgid "If no, start"
+msgstr "If no, start"
+
+msgid "Leave empty to start nothing"
+msgstr "Leave empty to start nothing"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Off (never starts anything)"
+msgstr "Off (never starts anything)"
 
 msgid "Not checked yet"
 msgstr "Not checked yet"
@@ -1246,11 +1276,35 @@ msgstr "Edit connector"
 msgid "Add connector"
 msgstr "Add connector"
 
-msgid "Starts another pipeline after “{{name}}” finishes"
-msgstr "Starts another pipeline after “{{name}}” finishes"
+msgid "Runs after “{{name}}” finishes"
+msgstr "Runs after “{{name}}” finishes"
 
 msgid "Could not save connector"
 msgstr "Could not save connector"
+
+msgid "Not chosen yet"
+msgstr "Not chosen yet"
+
+msgid "“{{target}}” starts each time “{{source}}” finishes as chosen above."
+msgstr "“{{target}}” starts each time “{{source}}” finishes as chosen above."
+
+msgid "Choose the pipeline to start."
+msgstr "Choose the pipeline to start."
+
+msgid "Choose the pipeline for the “yes” path."
+msgstr "Choose the pipeline for the “yes” path."
+
+msgid "“{{yes}}” starts only when the condition is met; otherwise nothing starts."
+msgstr "“{{yes}}” starts only when the condition is met; otherwise nothing starts."
+
+msgid "the pipeline"
+msgstr "the pipeline"
+
+msgid "Choose at least two pipelines to wait for."
+msgstr "Choose at least two pipelines to wait for."
+
+msgid "Preview"
+msgstr "Preview"
 
 msgid "Could not cancel the run. Try again."
 msgstr "Could not cancel the run. Try again."
@@ -1299,6 +1353,30 @@ msgstr "Refresh"
 msgid "Otherwise"
 msgstr "Otherwise"
 
+msgid "Sequence"
+msgstr "Sequence"
+
+msgid "Start one pipeline after this one finishes."
+msgstr "Start one pipeline after this one finishes."
+
+msgid "Wait for several"
+msgstr "Wait for several"
+
+msgid "Start one pipeline once several pipelines have finished."
+msgstr "Start one pipeline once several pipelines have finished."
+
+msgid "Parallel (AND)"
+msgstr "Parallel (AND)"
+
+msgid "Start several pipelines at once and continue when all of them finish."
+msgstr "Start several pipelines at once and continue when all of them finish."
+
+msgid "Decision (XOR)"
+msgstr "Decision (XOR)"
+
+msgid "Check a condition and follow one path only."
+msgstr "Check a condition and follow one path only."
+
 msgid "Delete connector?"
 msgstr "Delete connector?"
 
@@ -1338,6 +1416,9 @@ msgstr "Choose the pipeline to run"
 
 msgid "Enter whole minutes from 0 to {{max}} (7 days)"
 msgstr "Enter whole minutes from 0 to {{max}} (7 days)"
+
+msgid "Add the condition that picks the path"
+msgstr "Add the condition that picks the path"
 
 msgid "Add at least one condition"
 msgstr "Add at least one condition"
@@ -2188,52 +2269,83 @@ msgstr "Connector updated"
 msgid "Connector created"
 msgstr "Connector created"
 
-msgid "Edit connector · waits for all"
-msgstr "Edit connector · waits for all"
-
-msgid "New connector · waits for all"
-msgstr "New connector · waits for all"
-
-msgid ""
-"In each run of this workflow, wait for the chosen pipelines to finish, then "
-"start one more."
-msgstr ""
-"In each run of this workflow, wait for the chosen pipelines to finish, then "
-"start one more."
+msgid "Starts one pipeline once the pipelines you list below have finished."
+msgstr "Starts one pipeline once the pipelines you list below have finished."
 
 msgid "Could not save the connector"
 msgstr "Could not save the connector"
 
-msgid "e.g. Predict when all data is in"
-msgstr "e.g. Predict when all data is in"
+msgid "e.g. Climate and disease data ready"
+msgstr "e.g. Climate and disease data ready"
 
-msgid "Wait for"
-msgstr "Wait for"
+msgid "Which pipelines feed this connector, and what they start"
+msgstr "Which pipelines feed this connector, and what they start"
 
-msgid "Then start"
-msgstr "Then start"
+msgid "Source {{number}}"
+msgstr "Source {{number}}"
 
-msgid "Continue when"
-msgstr "Continue when"
+msgid "Remove"
+msgstr "Remove"
 
-msgid "All succeeded"
-msgstr "All succeeded"
+msgid "From pipeline"
+msgstr "From pipeline"
 
-msgid "All done, whatever the result"
-msgstr "All done, whatever the result"
+msgid "To pipeline"
+msgstr "To pipeline"
+
+msgid ""
+"Fixed to the destination in source 1. A connector always ends at one "
+"pipeline."
+msgstr ""
+"Fixed to the destination in source 1. A connector always ends at one "
+"pipeline."
+
+msgid "Add another source pipeline"
+msgstr "Add another source pipeline"
+
+msgid "Start “{{name}}” when"
+msgstr "Start “{{name}}” when"
+
+msgid "Every source pipeline has finished as chosen"
+msgstr "Every source pipeline has finished as chosen"
+
+msgid ""
+"It waits until all of them are done. Use this when it needs the data from "
+"each one."
+msgstr ""
+"It waits until all of them are done. Use this when it needs the data from "
+"each one."
+
+msgid "Any one of them has finished as chosen"
+msgstr "Any one of them has finished as chosen"
+
+msgid "It starts with the first one to finish. Needs an engine update."
+msgstr "It starts with the first one to finish. Needs an engine update."
+
+msgid "A source counts as finished when it"
+msgstr "A source counts as finished when it"
 
 msgid "Time limit (hours)"
 msgstr "Time limit (hours)"
 
 msgid ""
-"Counted from the first pipeline to finish; after it the merge stops and "
-"says which pipeline is missing."
+"Counted from the first source to finish; then it stops and says which one "
+"is missing."
 msgstr ""
-"Counted from the first pipeline to finish; after it the merge stops and "
-"says which pipeline is missing."
+"Counted from the first source to finish; then it stops and says which one "
+"is missing."
 
-msgid "Condition"
-msgstr "Condition"
+msgid "Condition (optional)"
+msgstr "Condition (optional)"
+
+msgid "Checks a value before the pipeline starts"
+msgstr "Checks a value before the pipeline starts"
+
+msgid "Always start"
+msgstr "Always start"
+
+msgid "Only if…"
+msgstr "Only if…"
 
 msgid ""
 "Choose the pipelines to wait for first; their step results can be checked "
@@ -2242,8 +2354,12 @@ msgstr ""
 "Choose the pipelines to wait for first; their step results can be checked "
 "here."
 
-msgid "Create connector"
-msgstr "Create connector"
+msgid ""
+"It is kept as it is when you save. Choosing Always start or Only if… "
+"replaces it."
+msgstr ""
+"It is kept as it is when you save. Choosing Always start or Only if… "
+"replaces it."
 
 msgid "Choose a period"
 msgstr "Choose a period"
@@ -2521,6 +2637,12 @@ msgstr "Choose the pipeline to start"
 msgid "Enter whole hours from 1 to {{max}} (7 days)"
 msgstr "Enter whole hours from 1 to {{max}} (7 days)"
 
+msgid "Choose a pipeline, or remove this source"
+msgstr "Choose a pipeline, or remove this source"
+
+msgid "This pipeline is already a source"
+msgstr "This pipeline is already a source"
+
 msgid "The pipeline to start cannot also be one it waits for"
 msgstr "The pipeline to start cannot also be one it waits for"
 
@@ -2625,6 +2747,9 @@ msgstr "{{cadence}} · next {{next}}"
 
 msgid "All done"
 msgstr "All done"
+
+msgid "All succeeded"
+msgstr "All succeeded"
 
 msgid "{{hours}} h"
 msgstr "{{hours}} h"
@@ -3226,9 +3351,6 @@ msgstr "Workflow pipelines table"
 
 msgid "In an execution"
 msgstr "In an execution"
-
-msgid "Remove"
-msgstr "Remove"
 
 msgid "How they connect"
 msgstr "How they connect"
@@ -5295,3 +5417,11 @@ msgstr "Start with a letter or digit; use only letters, digits, '_' or '-'"
 msgctxt "URL configuration."
 msgid "Check CLIMATE_API_BASE"
 msgstr "Check CLIMATE_API_BASE_URL configuration."
+
+msgctxt "Application title"
+msgid "__MANIFEST_APP_TITLE"
+msgstr "CAPS"
+
+msgctxt "Application description"
+msgid "__MANIFEST_APP_DESCRIPTION"
+msgstr ""

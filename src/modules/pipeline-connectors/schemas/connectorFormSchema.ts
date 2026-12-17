@@ -74,8 +74,12 @@ const mappingRowSchema = z
         }
     })
 
+export const CONNECTOR_KINDS = ['sequence', 'decision'] as const
+export type ConnectorKind = (typeof CONNECTOR_KINDS)[number]
+
 export const connectorFormSchema = z
     .object({
+        kind: z.enum(CONNECTOR_KINDS),
         name: z
             .string()
             .trim()
@@ -109,11 +113,16 @@ export const connectorFormSchema = z
         ruleMatch: z.enum(['all', 'any']),
         ruleConditions: z.array(conditionRowSchema),
         ruleJson: z.string(),
-        // Not editable in the app for now; kept so a connector's existing mapping
-        // (set through the API) survives saving the connector here
         inputMappings: z.array(mappingRowSchema),
     })
     .superRefine((values, ctx) => {
+        if (values.kind === 'decision' && values.ruleMode === 'always') {
+            ctx.addIssue({
+                code: 'custom',
+                path: ['ruleConditions'],
+                message: i18n.t('Add the condition that picks the path'),
+            })
+        }
         if (
             values.ruleMode === 'conditions' &&
             values.ruleConditions.length === 0
@@ -125,7 +134,7 @@ export const connectorFormSchema = z
             })
         }
         if (
-            values.ruleMode !== 'always' &&
+            values.kind === 'decision' &&
             values.otherwisePipelineId !== '' &&
             values.otherwisePipelineId === values.targetPipelineId
         ) {
@@ -154,6 +163,7 @@ export const connectorFormSchema = z
 export type ConnectorFormValues = z.infer<typeof connectorFormSchema>
 
 export const defaultConnectorFormValues: ConnectorFormValues = {
+    kind: 'sequence',
     name: '',
     description: '',
     targetPipelineId: '',
@@ -177,6 +187,8 @@ export function connectorToFormValues(
         connector.condition !== null && connector.condition !== undefined
     const showable = parsed !== null && canShow(parsed.rows)
     return {
+        kind:
+            hasRule || connector.otherwisePipelineId ? 'decision' : 'sequence',
         name: connector.name,
         description: connector.description ?? '',
         targetPipelineId: connector.targetPipelineId,
@@ -195,6 +207,9 @@ export function connectorToFormValues(
 }
 
 function conditionFromValues(values: ConnectorFormValues): unknown {
+    if (values.kind === 'sequence') {
+        return null
+    }
     switch (values.ruleMode) {
         case 'always':
             return null
@@ -205,11 +220,11 @@ function conditionFromValues(values: ConnectorFormValues): unknown {
     }
 }
 
-/** Only a connector with a condition can have an otherwise pipeline. */
+/** Only a decision has a "no" path. */
 function otherwiseFromValues(values: ConnectorFormValues): string | null {
-    return values.ruleMode === 'always'
-        ? null
-        : values.otherwisePipelineId || null
+    return values.kind === 'decision' && values.ruleMode !== 'always'
+        ? values.otherwisePipelineId || null
+        : null
 }
 
 function inputMappingFromValues(

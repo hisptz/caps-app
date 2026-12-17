@@ -39,18 +39,14 @@ type Props = {
     open: boolean
     onClose: () => void
     sourcePipeline: { id: string; name: string }
-    /** This pipeline's steps in order; conditions check their results */
     sourceSteps: PipelineStep[]
-    /** Null to create a new connector */
     connector: PipelineConnector | null
-    /** Connectors that already exist, to refuse a second one doing the same thing */
     existingConnectors?: PipelineConnector[]
     isPending: boolean
     onSubmit: (values: ConnectorFormValues) => Promise<unknown>
-    /** Inside a workflow: pipelines owned by another workflow are shown but cannot be picked */
     workflowId?: string
-    /** New connectors: the pipeline to start, e.g. the box a line was dragged onto */
     initialTargetId?: string
+    onChooseWaitForSeveral?: (draft: { name: string; targetId: string }) => void
 }
 
 export function ConnectorModal({
@@ -64,6 +60,7 @@ export function ConnectorModal({
     onSubmit,
     workflowId,
     initialTargetId,
+    onChooseWaitForSeveral,
 }: Props): React.ReactElement | null {
     const engine = useDataEngine()
     const form = useForm<ConnectorFormValues>({
@@ -186,13 +183,10 @@ export function ConnectorModal({
             </ModalTitle>
             <ModalContent>
                 <p className={classes.subtitle}>
-                    {i18n.t(
-                        'Starts another pipeline after “{{name}}” finishes',
-                        {
-                            name: sourcePipeline.name,
-                            interpolation: NO_ESCAPE,
-                        }
-                    )}
+                    {i18n.t('Runs after “{{name}}” finishes', {
+                        name: sourcePipeline.name,
+                        interpolation: NO_ESCAPE,
+                    })}
                 </p>
                 {rootError && (
                     <NoticeBox error title={i18n.t('Could not save connector')}>
@@ -207,6 +201,17 @@ export function ConnectorModal({
                         noValidate
                     >
                         <ConnectorFormBody
+                            sourceName={sourcePipeline.name}
+                            isEdit={isEdit}
+                            onChooseWaitForSeveral={
+                                onChooseWaitForSeveral &&
+                                (() =>
+                                    onChooseWaitForSeveral({
+                                        name: form.getValues('name'),
+                                        targetId:
+                                            form.getValues('targetPipelineId'),
+                                    }))
+                            }
                             targetOptions={targetOptions}
                             targetOptionsLoading={pipelinesLoading}
                             sourceSteps={sourceSteps}

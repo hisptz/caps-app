@@ -42,6 +42,20 @@ describe('mergeFormSchema', () => {
     })
 })
 
+describe('merge source rows', () => {
+    it('flags an empty row and a pipeline listed twice', () => {
+        expect(
+            issuePaths(
+                values({ sourcePipelineIds: ['disease', '', 'disease'] })
+            )
+        ).toEqual(['sourcePipelineIds.1', 'sourcePipelineIds.2'])
+    })
+
+    it('starts a new form with two rows to fill in', () => {
+        expect(defaultMergeFormValues.sourcePipelineIds).toEqual(['', ''])
+    })
+})
+
 describe('merge <-> form values', () => {
     it('sends hours as minutes and conditions as a rule', () => {
         expect(

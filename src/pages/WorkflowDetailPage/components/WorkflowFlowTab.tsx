@@ -60,6 +60,8 @@ export function WorkflowFlowTab({ workflow }: Props): React.ReactElement {
     const [mergeModal, setMergeModal] = useState<{
         open: boolean
         merge: PipelineMerge | null
+        /** New ones: what was filled in on the connector form before switching */
+        draft?: { sourceIds: string[]; targetId: string; name: string }
     }>({ open: false, merge: null })
     const [connectorEditor, setConnectorEditor] = useState<ConnectorEditor>({
         step: 'closed',
@@ -350,6 +352,9 @@ export function WorkflowFlowTab({ workflow }: Props): React.ReactElement {
                 open={mergeModal.open}
                 workflow={workflow}
                 merge={mergeModal.merge}
+                initialSourceIds={mergeModal.draft?.sourceIds}
+                initialTargetId={mergeModal.draft?.targetId}
+                initialName={mergeModal.draft?.name}
                 onClose={() => setMergeModal({ open: false, merge: null })}
             />
             {editorSource && connectorEditor.step === 'form' && (
@@ -367,6 +372,28 @@ export function WorkflowFlowTab({ workflow }: Props): React.ReactElement {
                     onSubmit={saveConnector}
                     workflowId={workflow.id}
                     initialTargetId={connectorEditor.targetId}
+                    onChooseWaitForSeveral={
+                        connectorEditor.connector
+                            ? undefined
+                            : ({ name, targetId }) => {
+                                  const sourceId = connectorEditor.sourceId
+                                  setConnectorEditor({ step: 'closed' })
+                                  setMergeModal({
+                                      open: true,
+                                      merge: null,
+                                      draft: {
+                                          sourceIds: [sourceId],
+                                          // Only pipelines in this workflow can join a wait
+                                          targetId: workflow.pipelines.some(
+                                              (p) => p.id === targetId
+                                          )
+                                              ? targetId
+                                              : '',
+                                          name,
+                                      },
+                                  })
+                              }
+                    }
                 />
             )}
             {deletingConnector && (

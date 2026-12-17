@@ -121,6 +121,7 @@ describe('connectorFormSchema', () => {
         expect(
             issuePaths(
                 values({
+                    kind: 'decision',
                     ruleMode: 'conditions',
                     ruleConditions: [COUNT_ROW],
                     otherwisePipelineId: TARGET,
@@ -155,6 +156,7 @@ describe('connector <-> form values', () => {
             values({
                 on: 'FINISHED',
                 delayMinutes: '30',
+                kind: 'decision',
                 ruleMode: 'conditions',
                 ruleConditions: [
                     { path: 'step_0_output.count', operator: 'gt', value: '0' },
@@ -184,6 +186,7 @@ describe('connector <-> form values', () => {
 
     it('sends the otherwise pipeline only behind a condition', () => {
         const withCondition = values({
+            kind: 'decision',
             ruleMode: 'conditions',
             ruleConditions: [COUNT_ROW],
             otherwisePipelineId: OTHERWISE,
@@ -269,5 +272,33 @@ describe('connector <-> form values', () => {
         expect(connectorFormValuesToUpdateBody(form).condition).toEqual(
             condition
         )
+    })
+})
+
+describe('connector kinds', () => {
+    it('needs a condition to be a decision', () => {
+        expect(
+            issuePaths(values({ kind: 'decision', ruleMode: 'always' }))
+        ).toEqual(['ruleConditions'])
+    })
+
+    it('saves a sequence without a condition or a "no" path', () => {
+        const body = connectorFormValuesToUpdateBody(
+            values({
+                kind: 'sequence',
+                ruleMode: 'json',
+                ruleJson: '{"!!":[1]}',
+                otherwisePipelineId: OTHERWISE,
+            })
+        )
+        expect(body.condition).toBeNull()
+        expect(body.otherwisePipelineId).toBeNull()
+    })
+
+    it('opens a connector with a condition as a decision', () => {
+        expect(connectorToFormValues(connector()).kind).toBe('sequence')
+        expect(
+            connectorToFormValues(connector({ condition: { '!!': [1] } })).kind
+        ).toBe('decision')
     })
 })

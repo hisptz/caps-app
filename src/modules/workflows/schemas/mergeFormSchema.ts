@@ -51,7 +51,28 @@ export const mergeFormSchema = z
         ruleJson: z.string(),
     })
     .superRefine((values, ctx) => {
-        if (values.sourcePipelineIds.includes(values.targetPipelineId)) {
+        // One row per source in the form; each must name a different pipeline
+        const seen = new Set<string>()
+        values.sourcePipelineIds.forEach((id, index) => {
+            if (id === '') {
+                ctx.addIssue({
+                    code: 'custom',
+                    path: ['sourcePipelineIds', index],
+                    message: i18n.t('Choose a pipeline, or remove this source'),
+                })
+            } else if (seen.has(id)) {
+                ctx.addIssue({
+                    code: 'custom',
+                    path: ['sourcePipelineIds', index],
+                    message: i18n.t('This pipeline is already a source'),
+                })
+            }
+            seen.add(id)
+        })
+        if (
+            values.targetPipelineId !== '' &&
+            values.sourcePipelineIds.includes(values.targetPipelineId)
+        ) {
             ctx.addIssue({
                 code: 'custom',
                 path: ['targetPipelineId'],
@@ -77,7 +98,8 @@ export type MergeFormValues = z.infer<typeof mergeFormSchema>
 export const defaultMergeFormValues: MergeFormValues = {
     name: '',
     description: '',
-    sourcePipelineIds: [],
+    // Two empty source rows to fill in
+    sourcePipelineIds: ['', ''],
     targetPipelineId: '',
     triggerRule: 'ALL_SUCCEEDED',
     timeoutHours: '24',
