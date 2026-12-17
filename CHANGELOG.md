@@ -1,3 +1,9 @@
+# [2.8.0](https://github.com/hisptz/caps-app/compare/v2.7.2...v2.8.0) (2026-12-17)
+
+### Features
+
+- enhance connector functionality and UI ([08a5e40](https://github.com/hisptz/caps-app/commit/08a5e401a96ae87b63ea755292768013e8f007b3))
+
 ## [2.7.2](https://github.com/hisptz/caps-app/compare/v2.7.1...v2.7.2) (2026-12-12)
 
 ### Bug Fixes
