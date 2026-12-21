@@ -1,0 +1,28 @@
+.facts {
+    margin: 8px 0 16px;
+    color: var(--colors-grey800);
+}
+
+.sectionTitle {
+    margin: 24px 0 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.filter {
+    max-width: 360px;
+    margin-bottom: 8px;
+}
+
+.tableScroll {
+    max-height: 480px;
+    overflow: auto;
+}
+
+.decision {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+    margin-top: 24px;
+}

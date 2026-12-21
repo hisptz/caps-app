@@ -1,0 +1,43 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+.phases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: phase;
+}
+
+.phases li {
+    counter-increment: phase;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: var(--colors-grey200);
+    color: var(--colors-grey700);
+    font-size: 13px;
+}
+
+.phases li::before {
+    content: counter(phase) '. ';
+}
+
+.phases li.done {
+    background: var(--colors-green050);
+    color: var(--colors-green800);
+}
+
+.phases li.current {
+    background: var(--colors-blue600);
+    color: var(--colors-white);
+}
+
+.text {
+    margin: 0 0 8px;
+}

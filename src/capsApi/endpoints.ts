@@ -63,6 +63,10 @@ import {
     ListConnectorRunsResponse,
     UpdateConnectorBody,
     UpdateScheduleBody,
+    ChapDatasetRowsResponse,
+    ConnectorRunDecisionBody,
+    ListBacktestParametersResponse,
+    ListChapModelsResponse,
 } from '@/capsApi/types'
 import type {
     ConnectorRunStatus,
@@ -362,22 +366,22 @@ export function listWorkflowTemplates(engine: CapsDataEngine) {
 }
 
 /** Checks the parameters and shows what they would create; saves nothing. */
-export function previewWorkflowTemplate(
+export function previewWorkflowTemplate<P = ClimatePredictionParams>(
     engine: CapsDataEngine,
     template: string,
-    params: ClimatePredictionParams
+    params: P
 ) {
-    return capsPostJson<TemplatePreview>(
+    return capsPostJson<TemplatePreview<P>>(
         engine,
         `/templates/${template}/preview`,
         { body: { params } }
     )
 }
 
-export function createWorkflowFromTemplate(
+export function createWorkflowFromTemplate<P = ClimatePredictionParams>(
     engine: CapsDataEngine,
     template: string,
-    body: CreateWorkflowFromTemplateBody
+    body: CreateWorkflowFromTemplateBody<P>
 ) {
     return capsPostJson<CreateWorkflowFromTemplateResponse>(
         engine,
@@ -386,17 +390,20 @@ export function createWorkflowFromTemplate(
     )
 }
 
-export function getWorkflowTemplateSetup(engine: CapsDataEngine, id: string) {
-    return capsFetchJson<WorkflowTemplateSetup>(
+export function getWorkflowTemplateSetup<P = ClimatePredictionParams>(
+    engine: CapsDataEngine,
+    id: string
+) {
+    return capsFetchJson<WorkflowTemplateSetup<P>>(
         engine,
         `/workflows/${id}/template`
     )
 }
 
-export function updateWorkflowTemplateSetup(
+export function updateWorkflowTemplateSetup<P = ClimatePredictionParams>(
     engine: CapsDataEngine,
     id: string,
-    body: UpdateWorkflowTemplateSetupBody
+    body: UpdateWorkflowTemplateSetupBody<P>
 ) {
     return capsPutJson<WorkflowDetail>(engine, `/workflows/${id}/template`, {
         body,
@@ -565,6 +572,32 @@ export function cancelConnectorRun(
     )
 }
 
+/** Lets a connector run that waits for approval go on; its rule is still checked. */
+export function approveConnectorRun(
+    engine: CapsDataEngine,
+    connectorRunId: string,
+    body: ConnectorRunDecisionBody
+) {
+    return capsPostJson<{ connectorRunId: string; status: ConnectorRunStatus }>(
+        engine,
+        `/connectors/runs/${connectorRunId}/approve`,
+        { body }
+    )
+}
+
+/** Stops a connector run that waits for approval; nothing is started. */
+export function rejectConnectorRun(
+    engine: CapsDataEngine,
+    connectorRunId: string,
+    body: ConnectorRunDecisionBody
+) {
+    return capsPostJson<{ connectorRunId: string; status: ConnectorRunStatus }>(
+        engine,
+        `/connectors/runs/${connectorRunId}/reject`,
+        { body }
+    )
+}
+
 export function listHandlers(engine: CapsDataEngine) {
     return capsFetchJson<ListHandlersResponse>(engine, '/handlers')
 }
@@ -607,6 +640,29 @@ export function listAllMappings(engine: CapsDataEngine) {
 
 export function listEvaluations(engine: CapsDataEngine) {
     return capsFetchJson<ListEvaluationsResponse>(engine, '/evaluations')
+}
+
+export function listChapModels(engine: CapsDataEngine) {
+    return capsFetchJson<ListChapModelsResponse>(engine, '/chap/models')
+}
+
+export function listBacktestParameters(
+    engine: CapsDataEngine,
+    periodType: 'week' | 'month'
+) {
+    return capsFetchJson<ListBacktestParametersResponse>(
+        engine,
+        '/chap/backtest-parameters',
+        { searchParams: { periodType } }
+    )
+}
+
+/** What CHAP stored for a dataset, so a review shows what the models will see. */
+export function getChapDatasetRows(engine: CapsDataEngine, datasetId: number) {
+    return capsFetchJson<ChapDatasetRowsResponse>(
+        engine,
+        `/chap/datasets/${datasetId}/rows`
+    )
 }
 
 export function getPredictionSetup(engine: CapsDataEngine, id: number) {

@@ -32,6 +32,7 @@ import type {
 } from '@/capsApi/types'
 import type {
     ClimatePredictionParams,
+    OnboardingParams,
     RunPeriodRange,
 } from '@/shared/types/caps'
 
@@ -192,14 +193,14 @@ export function useWorkflowTemplatesQuery(engine: CapsDataEngine) {
 }
 
 /** Template and parameters a workflow was made from; only for workflows made from one. */
-export function useWorkflowTemplateSetupQuery(
+export function useWorkflowTemplateSetupQuery<P = ClimatePredictionParams>(
     engine: CapsDataEngine,
     id: string | undefined,
     enabled = true
 ) {
     return useQuery({
         queryKey: capsKeys.workflows.templateSetup(id),
-        queryFn: () => getWorkflowTemplateSetup(engine, id!),
+        queryFn: () => getWorkflowTemplateSetup<P>(engine, id!),
         enabled: Boolean(id) && enabled,
     })
 }
@@ -208,14 +209,14 @@ export function useWorkflowTemplateSetupQuery(
  * Checks parameters on the engine as they are typed: CHAP setup, staging data elements,
  * geoservice datasets and the source route. Pass null while the form itself is incomplete.
  */
-export function useTemplatePreviewQuery(
+export function useTemplatePreviewQuery<P = ClimatePredictionParams>(
     engine: CapsDataEngine,
     template: string,
-    params: ClimatePredictionParams | null
+    params: P | null
 ) {
     return useQuery({
         queryKey: capsKeys.workflows.templatePreview(template, params),
-        queryFn: () => previewWorkflowTemplate(engine, template, params!),
+        queryFn: () => previewWorkflowTemplate<P>(engine, template, params!),
         enabled: params !== null,
         keepPreviousData: true,
         staleTime: 30_000,
@@ -239,7 +240,9 @@ export function useTemplateMutations(engine: CapsDataEngine) {
             body,
         }: {
             template: string
-            body: CreateWorkflowFromTemplateBody
+            body: CreateWorkflowFromTemplateBody<
+                ClimatePredictionParams | OnboardingParams
+            >
         }) => createWorkflowFromTemplate(engine, template, body),
         onSuccess: invalidate,
     })
@@ -250,7 +253,9 @@ export function useTemplateMutations(engine: CapsDataEngine) {
             body,
         }: {
             id: string
-            body: UpdateWorkflowTemplateSetupBody
+            body: UpdateWorkflowTemplateSetupBody<
+                ClimatePredictionParams | OnboardingParams
+            >
         }) => updateWorkflowTemplateSetup(engine, id, body),
         onSuccess: invalidate,
     })

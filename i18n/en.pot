@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-14T12:02:23.637Z\n"
-"PO-Revision-Date: 2026-12-14T12:02:23.637Z\n"
+"POT-Creation-Date: 2026-12-21T20:34:59.275Z\n"
+"PO-Revision-Date: 2026-12-21T20:34:59.275Z\n"
 
 msgid "Enter a valid HTTP or HTTPS URL."
 msgstr "Enter a valid HTTP or HTTPS URL."
@@ -19,6 +19,131 @@ msgstr "Proxy target for the CAPS monitoring API"
 
 msgid "DHIS2 periods"
 msgstr "DHIS2 periods"
+
+msgid "Build dataset"
+msgstr "Build dataset"
+
+msgid "Review data"
+msgstr "Review data"
+
+msgid "Evaluate"
+msgstr "Evaluate"
+
+msgid "Pick in CHAP"
+msgstr "Pick in CHAP"
+
+msgid "Routine predictions"
+msgstr "Routine predictions"
+
+msgid "Data waits for review"
+msgstr "Data waits for review"
+
+msgid ""
+"The dataset is in CHAP. Check its values; the evaluations start once "
+"someone approves it."
+msgstr ""
+"The dataset is in CHAP. Check its values; the evaluations start once "
+"someone approves it."
+
+msgid "Ready for routine predictions"
+msgstr "Ready for routine predictions"
+
+msgid "Evaluations ready"
+msgstr "Evaluations ready"
+
+msgid "Start routine predictions"
+msgstr "Start routine predictions"
+
+msgid "Runs prediction setup {{id}} for {{ahead}} periods ahead on schedule."
+msgstr "Runs prediction setup {{id}} for {{ahead}} periods ahead on schedule."
+
+msgid "Routine predictions are on"
+msgstr "Routine predictions are on"
+
+msgid "Could not start routine predictions"
+msgstr "Could not start routine predictions"
+
+msgid ""
+"CAPS keeps fetching climate and disease data for recent periods and runs "
+"the prediction setup on schedule. The dataset and evaluation pipelines are "
+"retired from this workflow."
+msgstr ""
+"CAPS keeps fetching climate and disease data for recent periods and runs "
+"the prediction setup on schedule. The dataset and evaluation pipelines are "
+"retired from this workflow."
+
+msgid "Prediction setup"
+msgstr "Prediction setup"
+
+msgid "{{setup}} — {{model}} (evaluation {{id}})"
+msgstr "{{setup}} — {{model}} (evaluation {{id}})"
+
+msgid "Setup {{id}}"
+msgstr "Setup {{id}}"
+
+msgid "Schedule (cron)"
+msgstr "Schedule (cron)"
+
+msgid "Defaults to a few days after each period ends, once its data is in."
+msgstr "Defaults to a few days after each period ends, once its data is in."
+
+msgid "Recent periods to fetch each run"
+msgstr "Recent periods to fetch each run"
+
+msgid "Periods ahead to predict"
+msgstr "Periods ahead to predict"
+
+msgid "Run a prediction now"
+msgstr "Run a prediction now"
+
+msgid "Not saved"
+msgstr "Not saved"
+
+msgid "Pipelines changed by hand"
+msgstr "Pipelines changed by hand"
+
+msgid "Saving replaces the steps of {{names}}."
+msgstr "Saving replaces the steps of {{names}}."
+
+msgid "Replace their changes"
+msgstr "Replace their changes"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Enter a number"
+msgstr "Enter a number"
+
+msgid "At least {{min}}"
+msgstr "At least {{min}}"
+
+msgid "Choose at least one model to evaluate"
+msgstr "Choose at least one model to evaluate"
+
+msgid ""
+"This provider reads the forecast window’s own weather, so a setup made from "
+"these evaluations could not predict"
+msgstr ""
+"This provider reads the forecast window’s own weather, so a setup made from "
+"these evaluations could not predict"
+
+msgid "Open Geo Service"
+msgstr "Open Geo Service"
+
+msgid "This DHIS2"
+msgstr "This DHIS2"
+
+msgid "Choose the column models predict"
+msgstr "Choose the column models predict"
+
+msgid "Choose the data for column \"{{name}}\""
+msgstr "Choose the data for column \"{{name}}\""
+
+msgid "The column models predict must come from DHIS2, not Open Geo Service"
+msgstr "The column models predict must come from DHIS2, not Open Geo Service"
+
+msgid "Choose the data element and delivery pipeline for \"{{name}}\""
+msgstr "Choose the data element and delivery pipeline for \"{{name}}\""
 
 msgid "The climate API is unavailable."
 msgstr "The climate API is unavailable."
@@ -149,9 +274,6 @@ msgstr "The dataset operation was cancelled."
 
 msgid "Cancelling…"
 msgstr "Cancelling…"
-
-msgid "Cancel"
-msgstr "Cancel"
 
 msgid "Create a managed dataset by ingesting data from a template."
 msgstr "Create a managed dataset by ingesting data from a template."
@@ -1052,9 +1174,6 @@ msgstr "Map at least one result series to a data element"
 
 msgid "Required"
 msgstr "Required"
-
-msgid "Enter a number"
-msgstr "Enter a number"
 
 msgid "Enter valid JSON"
 msgstr "Enter valid JSON"
@@ -2616,6 +2735,12 @@ msgstr "Timed out"
 msgid "Did not start next"
 msgstr "Did not start next"
 
+msgid "Awaiting approval"
+msgstr "Awaiting approval"
+
+msgid "Rejected"
+msgstr "Rejected"
+
 msgid "Took otherwise"
 msgstr "Took otherwise"
 
@@ -3295,6 +3420,392 @@ msgstr "Concurrency"
 msgid "Schedules"
 msgstr "Schedules"
 
+msgid "Data approved; evaluations start now"
+msgstr "Data approved; evaluations start now"
+
+msgid "Onboarding stopped"
+msgstr "Onboarding stopped"
+
+msgid "Could not record the decision"
+msgstr "Could not record the decision"
+
+msgid ""
+"The values CHAP stored for the dataset. Check that they look right before "
+"the evaluations use them."
+msgstr ""
+"The values CHAP stored for the dataset. Check that they look right before "
+"the evaluations use them."
+
+msgid "Nothing waits for review"
+msgstr "Nothing waits for review"
+
+msgid ""
+"This review was already decided, or the run moved on. The data below is "
+"shown as it is."
+msgstr ""
+"This review was already decided, or the run moved on. The data below is "
+"shown as it is."
+
+msgid "No dataset found"
+msgstr "No dataset found"
+
+msgid "The run did not record which CHAP dataset it built."
+msgstr "The run did not record which CHAP dataset it built."
+
+msgid "Could not read the dataset"
+msgstr "Could not read the dataset"
+
+msgid ""
+"Dataset {{id}} · {{orgUnits}} org units · {{periods}} periods ({{first}} – "
+"{{last}}) · {{rows}} rows"
+msgstr ""
+"Dataset {{id}} · {{orgUnits}} org units · {{periods}} periods ({{first}} – "
+"{{last}}) · {{rows}} rows"
+
+msgid "Columns"
+msgstr "Columns"
+
+msgid "Column"
+msgstr "Column"
+
+msgid "Missing"
+msgstr "Missing"
+
+msgid "Min"
+msgstr "Min"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Values"
+msgstr "Values"
+
+msgid "Org unit"
+msgstr "Org unit"
+
+msgid "No org units match"
+msgstr "No org units match"
+
+msgid "Period"
+msgstr "Period"
+
+msgid "Note (optional)"
+msgstr "Note (optional)"
+
+msgid "Kept with the decision, e.g. why the run was stopped."
+msgstr "Kept with the decision, e.g. why the run was stopped."
+
+msgid "Not recorded"
+msgstr "Not recorded"
+
+msgid "Stop onboarding"
+msgstr "Stop onboarding"
+
+msgid "Stages"
+msgstr "Stages"
+
+msgid "Evaluation"
+msgstr "Evaluation"
+
+msgid "Review"
+msgstr "Review"
+
+msgid "Workflow created; onboarding started"
+msgstr "Workflow created; onboarding started"
+
+msgid "Could not create the workflow"
+msgstr "Could not create the workflow"
+
+msgid "Workflow setup updated"
+msgstr "Workflow setup updated"
+
+msgid "Could not update the setup"
+msgstr "Could not update the setup"
+
+msgid "Could not load the setup"
+msgstr "Could not load the setup"
+
+msgid "Not a forecasting setup"
+msgstr "Not a forecasting setup"
+
+msgid "This workflow was not made by “Set up forecasting”."
+msgstr "This workflow was not made by “Set up forecasting”."
+
+msgid "CHAP could not be reached for its models."
+msgstr "CHAP could not be reached for its models."
+
+msgid "Templates"
+msgstr "Templates"
+
+msgid "Edit forecasting setup"
+msgstr "Edit forecasting setup"
+
+msgid "Set up forecasting"
+msgstr "Set up forecasting"
+
+msgid ""
+"Build a CHAP dataset from your data, evaluate models on it, then start "
+"routine predictions with the one you pick."
+msgstr ""
+"Build a CHAP dataset from your data, evaluate models on it, then start "
+"routine predictions with the one you pick."
+
+msgid "This workflow already runs predictions; saving keeps them as they are."
+msgstr "This workflow already runs predictions; saving keeps them as they are."
+
+msgid "Changed by hand"
+msgstr "Changed by hand"
+
+msgid "Saving replaces changes made to {{names}} since the setup made them."
+msgstr "Saving replaces changes made to {{names}} since the setup made them."
+
+msgid "The engine did not answer"
+msgstr "The engine did not answer"
+
+msgid "Choose the org units the dataset covers"
+msgstr "Choose the org units the dataset covers"
+
+msgid "Define the dataset"
+msgstr "Define the dataset"
+
+msgid "No climate data to offer"
+msgstr "No climate data to offer"
+
+msgid ""
+"Open Geo Service could not be reached, so its tables are missing from the "
+"data you can choose."
+msgstr ""
+"Open Geo Service could not be reached, so its tables are missing from the "
+"data you can choose."
+
+msgid "CHAP models unavailable"
+msgstr "CHAP models unavailable"
+
+msgid "Columns no model reads"
+msgstr "Columns no model reads"
+
+msgid "No model reads \"{{column}}\". Did you mean \"{{suggestion}}\"?"
+msgstr "No model reads \"{{column}}\". Did you mean \"{{suggestion}}\"?"
+
+msgid "No model reads \"{{column}}\"."
+msgstr "No model reads \"{{column}}\"."
+
+msgid "Climatology (average of past years)"
+msgstr "Climatology (average of past years)"
+
+msgid "Damped persistence (recent values, fading to average)"
+msgstr "Damped persistence (recent values, fading to average)"
+
+msgid "MSTL + ARIMA (seasonal time-series forecast)"
+msgstr "MSTL + ARIMA (seasonal time-series forecast)"
+
+msgid "Number of splits"
+msgstr "Number of splits"
+
+msgid "Periods between splits"
+msgstr "Periods between splits"
+
+msgid "Evaluate models"
+msgstr "Evaluate models"
+
+msgid "Models"
+msgstr "Models"
+
+msgid "Loading CHAP models…"
+msgstr "Loading CHAP models…"
+
+msgid "No models"
+msgstr "No models"
+
+msgid "CHAP has no models configured."
+msgstr "CHAP has no models configured."
+
+msgid "Needs {{columns}}"
+msgstr "Needs {{columns}}"
+
+msgid "Does not support this period type"
+msgstr "Does not support this period type"
+
+msgid "CHAP’s defaults could not be read; check the values."
+msgstr "CHAP’s defaults could not be read; check the values."
+
+msgid "Future weather"
+msgstr "Future weather"
+
+msgid ""
+"Weather for the periods being predicted. Models that read climate need it, "
+"since real forecasts are not stored for past periods."
+msgstr ""
+"Weather for the periods being predicted. Models that read climate need it, "
+"since real forecasts are not stored for past periods."
+
+msgid "{{sources}} run at the same time; {{target}} starts once all have succeeded."
+msgstr "{{sources}} run at the same time; {{target}} starts once all have succeeded."
+
+msgid "{{target}} waits for someone to review the data after {{source}}."
+msgstr "{{target}} waits for someone to review the data after {{source}}."
+
+msgid "{{target}} starts once {{source}} has succeeded."
+msgstr "{{target}} starts once {{source}} has succeeded."
+
+msgid "Review the onboarding run"
+msgstr "Review the onboarding run"
+
+msgid ""
+"CAPS creates these pipelines in one workflow. Routine predictions come "
+"later, once you pick an evaluation in CHAP and create a prediction setup "
+"from it."
+msgstr ""
+"CAPS creates these pipelines in one workflow. Routine predictions come "
+"later, once you pick an evaluation in CHAP and create a prediction setup "
+"from it."
+
+msgid "To fix in earlier steps"
+msgstr "To fix in earlier steps"
+
+msgid "Could not check the setup"
+msgstr "Could not check the setup"
+
+msgid "To fix before saving"
+msgstr "To fix before saving"
+
+msgid "Worth checking"
+msgstr "Worth checking"
+
+msgid "Starts the run"
+msgstr "Starts the run"
+
+msgid "Description (optional)"
+msgstr "Description (optional)"
+
+msgid "Save setup"
+msgstr "Save setup"
+
+msgid "Create without starting"
+msgstr "Create without starting"
+
+msgid "Create and start onboarding"
+msgstr "Create and start onboarding"
+
+msgid "Users"
+msgstr "Users"
+
+msgid "User groups"
+msgstr "User groups"
+
+msgid "Choose a data element and the pipeline that delivers it"
+msgstr "Choose a data element and the pipeline that delivers it"
+
+msgid "Choose what CAPS does"
+msgstr "Choose what CAPS does"
+
+msgid ""
+"Each stage becomes steps in the onboarding run. Data stages follow from the "
+"dataset’s columns; the rest you can switch off."
+msgstr ""
+"Each stage becomes steps in the onboarding run. Data stages follow from the "
+"dataset’s columns; the rest you can switch off."
+
+msgid "The dataset has no climate columns."
+msgstr "The dataset has no climate columns."
+
+msgid ""
+"CAPS runs each Open Geo Service pipeline over {{start}} – {{end}}. The "
+"values stay in Open Geo Service and go to CHAP directly, without a DHIS2 "
+"data element. The pipelines’ source datasets must already be ingested for "
+"these periods."
+msgstr ""
+"CAPS runs each Open Geo Service pipeline over {{start}} – {{end}}. The "
+"values stay in Open Geo Service and go to CHAP directly, without a DHIS2 "
+"data element. The pipelines’ source datasets must already be ingested for "
+"these periods."
+
+msgid "table {{table}}"
+msgstr "table {{table}}"
+
+msgid "Not live"
+msgstr "Not live"
+
+msgid "Also store climate in DHIS2"
+msgstr "Also store climate in DHIS2"
+
+msgid ""
+"Each column is also delivered to a data element, and CHAP records it as the "
+"column’s data source, so CHAP’s modeling app can run the setup too. It "
+"can’t be changed once the dataset is built."
+msgstr ""
+"Each column is also delivered to a data element, and CHAP records it as the "
+"column’s data source, so CHAP’s modeling app can run the setup too. It "
+"can’t be changed once the dataset is built."
+
+msgid "No data elements match"
+msgstr "No data elements match"
+
+msgid "Delivered by pipeline"
+msgstr "Delivered by pipeline"
+
+msgid "An Open Geo Service pipeline that delivers this column to DHIS2"
+msgstr "An Open Geo Service pipeline that delivers this column to DHIS2"
+
+msgid "Disease data"
+msgstr "Disease data"
+
+msgid ""
+"Pulls \"{{name}}\" from {{instance}} using its pull mapping, uploads it to "
+"staging and runs analytics."
+msgstr ""
+"Pulls \"{{name}}\" from {{instance}} using its pull mapping, uploads it to "
+"staging and runs analytics."
+
+msgid "Match org units by ID"
+msgstr "Match org units by ID"
+
+msgid "Match org units by code"
+msgstr "Match org units by code"
+
+msgid "Reads \"{{name}}\" from this DHIS2. Nothing is pulled."
+msgstr "Reads \"{{name}}\" from this DHIS2. Nothing is pulled."
+
+msgid "Only the disease data is pulled"
+msgstr "Only the disease data is pulled"
+
+msgid ""
+"{{columns}} will be read from staging as they are; pull them separately if "
+"they are not there yet."
+msgstr ""
+"{{columns}} will be read from staging as they are; pull them separately if "
+"they are not there yet."
+
+msgid "Evaluate models in CHAP"
+msgstr "Evaluate models in CHAP"
+
+msgid ""
+"CAPS runs the evaluations once the dataset is built and tells the modellers "
+"when they are done."
+msgstr ""
+"CAPS runs the evaluations once the dataset is built and tells the modellers "
+"when they are done."
+
+msgid "Review data before evaluating"
+msgstr "Review data before evaluating"
+
+msgid ""
+"Pause after the dataset is built; someone checks the values CHAP stored and "
+"continues or stops."
+msgstr ""
+"Pause after the dataset is built; someone checks the values CHAP stored and "
+"continues or stops."
+
+msgid "Notify people"
+msgstr "Notify people"
+
+msgid ""
+"Modellers get a DHIS2 message when the data waits for review, when the "
+"evaluations are ready, and after each prediction."
+msgstr ""
+"Modellers get a DHIS2 message when the data waits for review, when the "
+"evaluations are ready, and after each prediction."
+
 msgid "Could not load the workflow"
 msgstr "Could not load the workflow"
 
@@ -3386,50 +3897,14 @@ msgstr "Pipeline runs"
 msgid "{{runs}} ({{skipped}} did not start)"
 msgstr "{{runs}} ({{skipped}} did not start)"
 
-msgid "Workflow setup updated"
-msgstr "Workflow setup updated"
-
-msgid "Could not update the setup"
-msgstr "Could not update the setup"
-
 msgid "Workflow created; backfilling history now"
 msgstr "Workflow created; backfilling history now"
-
-msgid "Could not create the workflow"
-msgstr "Could not create the workflow"
-
-msgid "Could not load the setup"
-msgstr "Could not load the setup"
 
 msgid "Template not found"
 msgstr "Template not found"
 
-msgid "Templates"
-msgstr "Templates"
-
 msgid "New workflow: {{template}}"
 msgstr "New workflow: {{template}}"
-
-msgid "Changed by hand"
-msgstr "Changed by hand"
-
-msgid "Saving replaces changes made to {{names}} since the setup made them."
-msgstr "Saving replaces changes made to {{names}} since the setup made them."
-
-msgid "Not saved"
-msgstr "Not saved"
-
-msgid "Pipelines changed by hand"
-msgstr "Pipelines changed by hand"
-
-msgid "Saving replaces the steps of {{names}}."
-msgstr "Saving replaces the steps of {{names}}."
-
-msgid "Replace their changes"
-msgstr "Replace their changes"
-
-msgid "Save setup"
-msgstr "Save setup"
 
 msgid "History"
 msgstr "History"
@@ -3538,12 +4013,6 @@ msgstr "No instances match"
 msgid "Connected on the Settings page"
 msgstr "Connected on the Settings page"
 
-msgid "Users"
-msgstr "Users"
-
-msgid "User groups"
-msgstr "User groups"
-
 msgid "Options"
 msgstr "Options"
 
@@ -3570,9 +4039,6 @@ msgstr "from CHAP"
 
 msgid "CHAP could not be reached"
 msgstr "CHAP could not be reached"
-
-msgid "Prediction setup"
-msgstr "Prediction setup"
 
 msgid "No prediction setups match"
 msgstr "No prediction setups match"
@@ -3621,26 +4087,17 @@ msgstr "Filled in from the inputs of \"{{name}}\". Check the datasets before sav
 msgid "Analytics and prediction"
 msgstr "Analytics and prediction"
 
+msgid "CHAP dataset"
+msgstr "CHAP dataset"
+
+msgid "Evaluations"
+msgstr "Evaluations"
+
 msgid "What it creates"
 msgstr "What it creates"
 
 msgid "Fill in the form to see the pipelines and check them."
 msgstr "Fill in the form to see the pipelines and check them."
-
-msgid "To fix before saving"
-msgstr "To fix before saving"
-
-msgid "Worth checking"
-msgstr "Worth checking"
-
-msgid "Starts the run"
-msgstr "Starts the run"
-
-msgid "{{sources}} run at the same time; {{target}} starts once all have succeeded."
-msgstr "{{sources}} run at the same time; {{target}} starts once all have succeeded."
-
-msgid "{{target}} starts once {{source}} has succeeded."
-msgstr "{{target}} starts once {{source}} has succeeded."
 
 msgid "New workflow from a template"
 msgstr "New workflow from a template"
@@ -3655,8 +4112,23 @@ msgstr ""
 msgid "Could not load templates"
 msgstr "Could not load templates"
 
+msgid "New to CHAP"
+msgstr "New to CHAP"
+
 msgid "Not available yet"
 msgstr "Not available yet"
+
+msgid ""
+"Define a CHAP dataset from DHIS2 and Open Geo Service data. CAPS builds it, "
+"lets you review the data, evaluates models, and starts routine predictions "
+"once you pick one."
+msgstr ""
+"Define a CHAP dataset from DHIS2 and Open Geo Service data. CAPS builds it, "
+"lets you review the data, evaluates models, and starts routine predictions "
+"once you pick one."
+
+msgid "Onboarding run · then scheduled"
+msgstr "Onboarding run · then scheduled"
 
 msgid "Nothing here fits?"
 msgstr "Nothing here fits?"
@@ -3821,9 +4293,6 @@ msgstr "Climate & Health Analytics Platform"
 
 msgid "Host instance · platform API"
 msgstr "Host instance · platform API"
-
-msgid "Open Geo Service"
-msgstr "Open Geo Service"
 
 msgid "Climate data source · openEO API"
 msgstr "Climate data source · openEO API"
@@ -4004,12 +4473,6 @@ msgstr "Quantile data element"
 msgid "Add quantile data element"
 msgstr "Add quantile data element"
 
-msgid "Min"
-msgstr "Min"
-
-msgid "Max"
-msgstr "Max"
-
 msgid "Managed climate dataset from the Open Geo Service"
 msgstr "Managed climate dataset from the Open Geo Service"
 
@@ -4021,9 +4484,6 @@ msgstr "Aggregation"
 
 msgid "How values are aggregated across the period and org units."
 msgstr "How values are aggregated across the period and org units."
-
-msgid "Period"
-msgstr "Period"
 
 msgid "At least one of levels / ids"
 msgstr "At least one of levels / ids"
@@ -4431,9 +4891,6 @@ msgstr "Mapped"
 
 msgid "Pick target"
 msgstr "Pick target"
-
-msgid "Missing"
-msgstr "Missing"
 
 msgid "{{matched}}/{{total}} option combos matched"
 msgstr "{{matched}}/{{total}} option combos matched"
@@ -4923,9 +5380,6 @@ msgstr ""
 
 msgid "Open Modeling app"
 msgstr "Open Modeling app"
-
-msgid "Evaluations"
-msgstr "Evaluations"
 
 msgid "Search by evaluation or prediction setup name"
 msgstr "Search by evaluation or prediction setup name"

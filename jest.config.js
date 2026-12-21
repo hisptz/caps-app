@@ -23,6 +23,8 @@ module.exports = {
         ...defaults.moduleNameMapper,
         '^@/(.*)$': '<rootDir>/src/$1',
         '^jodit-react$': '<rootDir>/jest/joditReactStub.js',
+        '^@chap-blocks/ui/datasets$':
+            '<rootDir>/jest/chapBlocksDatasetsStub.js',
     },
     setupFiles: ['<rootDir>/src/setupTests.js'],
 }

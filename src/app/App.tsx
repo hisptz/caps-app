@@ -11,7 +11,9 @@ import ExecutionDetailPage from '@/pages/ExecutionDetailPage'
 import ExecutionsPage from '@/pages/ExecutionsPage'
 import PipelineDetailPage from '@/pages/PipelineDetailPage'
 import PipelinesPage from '@/pages/PipelinesPage'
+import ReviewDataPage from '@/pages/ReviewDataPage'
 import SettingsPage from '@/pages/SettingsPage'
+import SetupForecastingPage from '@/pages/SetupForecastingPage'
 import WorkflowDetailPage from '@/pages/WorkflowDetailPage'
 import WorkflowsPage from '@/pages/WorkflowsPage'
 import WorkflowTemplatePage from '@/pages/WorkflowTemplatePage'
@@ -56,6 +58,18 @@ const App = () => {
                                 <Route
                                     path="/workflows/new"
                                     element={<WorkflowTemplatesPage />}
+                                />
+                                <Route
+                                    path="/workflows/new/forecasting"
+                                    element={<SetupForecastingPage />}
+                                />
+                                <Route
+                                    path="/workflows/:id/forecasting"
+                                    element={<SetupForecastingPage />}
+                                />
+                                <Route
+                                    path="/workflows/:id/review/:connectorRunId"
+                                    element={<ReviewDataPage />}
                                 />
                                 <Route
                                     path="/workflows/new/:template"
