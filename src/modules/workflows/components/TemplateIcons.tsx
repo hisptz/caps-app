@@ -15,6 +15,7 @@ export type TemplateIconKind =
     | 'climate-analytics'
     | 'prediction'
     | 'full'
+    | 'forecasting'
     | 'template'
     | 'empty'
 
@@ -59,6 +60,16 @@ export function TemplateIcon({
                     <rect x="15.5" y="9.5" width="6" height="5" rx="1" />
                     <path d="M8.5 6.5h2.5c.8 0 1.5.7 1.5 1.5v3c0 .6.4 1 1 1h2" />
                     <path d="M8.5 17.5h2.5c.8 0 1.5-.7 1.5-1.5v-3c0-.6.4-1 1-1h2" />
+                </svg>
+            )
+        case 'forecasting':
+            return (
+                <svg {...props}>
+                    <ellipse cx="7" cy="5.5" rx="4" ry="2" />
+                    <path d="M3 5.5v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4" />
+                    <path d="M3 9.5v4c0 1.1 1.8 2 4 2s4-.9 4-2v-4" />
+                    <path d="M13.5 19.5l3-4 2.5 2 3-5" />
+                    <path d="M19.5 12.5h2.5V15" />
                 </svg>
             )
         case 'template':

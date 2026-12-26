@@ -1,4 +1,7 @@
 import type {
+    BacktestParameter,
+    ChapDatasetRow,
+    ChapModel,
     ConnectorRunListRow,
     ConnectorTriggerOn,
     AnalyticsTrend,
@@ -74,9 +77,11 @@ export interface RunWorkflowBody {
 }
 
 /** POST /templates/:template/workflows */
-export interface CreateWorkflowFromTemplateBody {
-    params: ClimatePredictionParams
+export interface CreateWorkflowFromTemplateBody<P = ClimatePredictionParams> {
+    params: P
     backfill?: RunPeriodRange
+    /** Run once now; left out, the template decides (CHAP onboarding runs straight away) */
+    start?: boolean
 }
 
 export interface CreateWorkflowFromTemplateResponse {
@@ -85,8 +90,8 @@ export interface CreateWorkflowFromTemplateResponse {
 }
 
 /** PUT /workflows/:id/template */
-export interface UpdateWorkflowTemplateSetupBody {
-    params: ClimatePredictionParams
+export interface UpdateWorkflowTemplateSetupBody<P = ClimatePredictionParams> {
+    params: P
     /** Overwrite pipelines changed by hand */
     force?: boolean
 }
@@ -714,4 +719,33 @@ export type GeoservicePipelineChangeBody = Omit<
     'id'
 > & {
     revision: number
+}
+
+/** GET /chap/models */
+export interface ListChapModelsResponse {
+    models: ChapModel[]
+    error?: string
+    code?: string
+}
+
+/** GET /chap/backtest-parameters */
+export interface ListBacktestParametersResponse {
+    parameters: BacktestParameter[]
+    error?: string
+    code?: string
+}
+
+/** GET /chap/datasets/:id/rows; `rows` is null when CHAP has no such dataset */
+export interface ChapDatasetRowsResponse {
+    rows: ChapDatasetRow[] | null
+    columns: string[]
+    error?: string
+    code?: string
+}
+
+/** POST /connectors/runs/:id/approve and /reject */
+export interface ConnectorRunDecisionBody {
+    /** Who decided, as the app knows them: the engine has no user of its own */
+    decidedBy?: string
+    note?: string
 }

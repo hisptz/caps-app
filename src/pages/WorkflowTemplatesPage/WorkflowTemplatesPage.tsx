@@ -16,6 +16,7 @@ import { templateGallery } from '@/modules/workflows/utils/templateGallery'
 import pageClasses from '@/pages/PipelineDetailPage/PipelineDetailPage.module.css'
 import { PageLoader } from '@/shared/components/ui/PageLoader'
 import shellClasses from '@/shared/components/ui/PageShell/PageShell.module.css'
+import { CHAP_ONBOARDING_TEMPLATE } from '@/shared/types/caps'
 
 /** Pick a template to start a new workflow from. */
 const WorkflowTemplatesPage: React.FC = () => {
@@ -64,6 +65,21 @@ const WorkflowTemplatesPage: React.FC = () => {
                 )}
 
                 <div className={cardClasses.gridWide}>
+                    <ChoiceCard
+                        icon={<TemplateIcon kind="forecasting" />}
+                        title={i18n.t('Set up forecasting')}
+                        badge={
+                            offered.has(CHAP_ONBOARDING_TEMPLATE)
+                                ? i18n.t('New to CHAP')
+                                : i18n.t('Not available yet')
+                        }
+                        description={i18n.t(
+                            'Define a CHAP dataset from DHIS2 and Open Geo Service data. CAPS builds it, lets you review the data, evaluates models, and starts routine predictions once you pick one.'
+                        )}
+                        meta={i18n.t('Onboarding run · then scheduled')}
+                        disabled={!offered.has(CHAP_ONBOARDING_TEMPLATE)}
+                        onClick={() => navigate('/workflows/new/forecasting')}
+                    />
                     {templateGallery().map((entry) => {
                         const available = Boolean(
                             entry.template && offered.has(entry.template)

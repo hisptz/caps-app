@@ -1,3 +1,7 @@
+# chap-blocks is a git submodule; its packages resolve as workspace packages (vendor/chap-blocks/docs/reuse.md)
+packages:
+    - 'vendor/chap-blocks/packages/*'
+
 # These hoists are needed for @dhis2/app-shell since it uses directly some libraries that were hoisted by yarn 1
 # This is a better alternative than pnpm's shamefullyHoist https://pnpm.io/settings#shamefullyhoist until we update the way that @dhis2/app-shell works
 publicHoistPattern:

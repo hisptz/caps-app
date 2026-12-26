@@ -73,6 +73,10 @@ export function connectorFlowStatus(
             return { tone: undefined, label: i18n.t('Not run') }
         case 'WAITING':
             return { tone: classes.waiting, label: i18n.t('Waiting') }
+        case 'AWAITING_APPROVAL':
+            return { tone: classes.waiting, label: i18n.t('Awaiting approval') }
+        case 'REJECTED':
+            return { tone: classes.failed, label: i18n.t('Rejected') }
         case 'FIRED':
             return {
                 tone: classes.succeeded,

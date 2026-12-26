@@ -29,6 +29,9 @@ const SHORT_NAME: Record<TemplatePipelineRole, string> = {
     disease: i18n.t('Input data'),
     // The pipeline after the data: analytics, and the prediction when there is one
     prediction: i18n.t('Analytics and prediction'),
+    // CHAP onboarding only
+    dataset: i18n.t('CHAP dataset'),
+    evaluate: i18n.t('Evaluations'),
 }
 
 /** What the parameters will create, with the engine's checks, updated as the form changes. */

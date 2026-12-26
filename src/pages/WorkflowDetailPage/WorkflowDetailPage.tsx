@@ -20,6 +20,7 @@ import { useNavigate, useParams } from 'react-router'
 import { WorkflowFlowTab } from './components/WorkflowFlowTab'
 import { WorkflowPipelinesTab } from './components/WorkflowPipelinesTab'
 import { WorkflowRunsTab } from './components/WorkflowRunsTab'
+import { OnboardingPanel } from '@/modules/chap-onboarding/components/OnboardingPanel'
 import { ActiveTag } from '@/modules/workflows/components/ActiveTag'
 import { DeleteWorkflowModal } from '@/modules/workflows/components/DeleteWorkflowModal'
 import { RunWorkflowRangeModal } from '@/modules/workflows/components/RunWorkflowRangeModal'
@@ -35,6 +36,10 @@ import { describeWorkflowSchedule } from '@/modules/workflows/utils/workflowLabe
 import classes from '@/pages/PipelineDetailPage/PipelineDetailPage.module.css'
 import { PageLoader } from '@/shared/components/ui/PageLoader'
 import shellClasses from '@/shared/components/ui/PageShell/PageShell.module.css'
+import {
+    CHAP_ONBOARDING_TEMPLATE,
+    type OnboardingParams,
+} from '@/shared/types/caps'
 
 type TabKey = 'flow' | 'pipelines' | 'runs'
 
@@ -154,7 +159,12 @@ const WorkflowDetailPage: React.FC = () => {
                         <Button
                             icon={<IconSettings16 />}
                             onClick={() =>
-                                navigate(`/workflows/${workflow.id}/setup`)
+                                navigate(
+                                    workflow.template ===
+                                        CHAP_ONBOARDING_TEMPLATE
+                                        ? `/workflows/${workflow.id}/forecasting`
+                                        : `/workflows/${workflow.id}/setup`
+                                )
                             }
                         >
                             {i18n.t('Edit setup')}
@@ -190,6 +200,14 @@ const WorkflowDetailPage: React.FC = () => {
                     {describeWorkflowSchedule(workflow)}
                 </span>
             </div>
+
+            {workflow.template === CHAP_ONBOARDING_TEMPLATE &&
+                setup?.template === CHAP_ONBOARDING_TEMPLATE && (
+                    <OnboardingPanel
+                        workflow={workflow}
+                        params={setup.params as unknown as OnboardingParams}
+                    />
+                )}
 
             <TabBar>
                 <Tab

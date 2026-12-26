@@ -238,11 +238,15 @@ export type ConnectorTriggerOn = 'COMPLETED' | 'FAILED' | 'FINISHED'
 
 export type ConnectorRunStatus =
     | 'WAITING'
+    /** Parked until someone approves or rejects it (connectors with `requiresApproval`) */
+    | 'AWAITING_APPROVAL'
     | 'FIRED'
     | 'NOT_MET'
     | 'SKIPPED'
     | 'FAILED'
     | 'CANCELLED'
+    /** Someone stopped it at the approval; nothing was started */
+    | 'REJECTED'
 
 export interface PipelineRef {
     id: string
@@ -269,6 +273,8 @@ export interface PipelineConnector {
     inputMapping: Record<string, string>
     delayMinutes: number
     isActive: boolean
+    /** Each run waits for someone to approve it before the target starts. */
+    requiresApproval?: boolean
     createdAt: string
     updatedAt: string
     sourcePipeline?: PipelineRef
@@ -305,6 +311,12 @@ export interface ConnectorRun {
     checkAt: string
     evaluatedAt: string | null
     reason: string | null
+    /** Set while it waits for approval */
+    awaitingApprovalSince?: string | null
+    /** Who approved or rejected it, as the app reported, and when */
+    decidedBy?: string | null
+    decidedAt?: string | null
+    decisionNote?: string | null
     createdAt: string
     updatedAt: string
 }
@@ -386,6 +398,8 @@ export interface ApiPagination {
 /** Derived from a workflow run's executions; SKIPPED = nothing started. */
 export type WorkflowRunStatus =
     | 'RUNNING'
+    /** Nothing runs: a connector waits for someone to approve it */
+    | 'AWAITING_APPROVAL'
     | 'COMPLETED'
     | 'FAILED'
     | 'CANCELLED'
@@ -537,6 +551,9 @@ export interface WorkflowRunDetail extends WorkflowRun {
     }>
     waitingConnectorRuns: Array<{
         id: string
+        /** Missing from engines before approvals */
+        status?: 'WAITING' | 'AWAITING_APPROVAL'
+        awaitingApprovalSince?: string | null
         checkAt: string
         sourceExecutionId: string
         connector: {
@@ -609,7 +626,32 @@ export interface TemplateIssue {
     message: string
 }
 
-export type TemplatePipelineRole = 'climate' | 'disease' | 'prediction'
+/** `dataset` and `evaluate` only come from the CHAP onboarding template */
+export type TemplatePipelineRole =
+    | 'climate'
+    | 'disease'
+    | 'prediction'
+    | 'dataset'
+    | 'evaluate'
+
+export type TemplatePlanJoin =
+    | {
+          /** Missing from engines before several joins */
+          key?: string
+          kind: 'merge'
+          /** Missing from engines before join names */
+          name?: string
+          sources: TemplatePipelineRole[]
+          target: TemplatePipelineRole
+      }
+    | {
+          key?: string
+          kind: 'connector'
+          name?: string
+          source: TemplatePipelineRole
+          target: TemplatePipelineRole
+          requiresApproval?: boolean
+      }
 
 export interface TemplatePlan {
     workflow: {
@@ -629,26 +671,16 @@ export interface TemplatePlan {
             handlerConfig: Record<string, unknown>
         }>
     }>
-    /** Null when the pipelines are not joined (one pipeline, or side by side) */
-    join:
-        | {
-              kind: 'merge'
-              /** Missing from engines before join names */
-              name?: string
-              sources: TemplatePipelineRole[]
-              target: TemplatePipelineRole
-          }
-        | {
-              kind: 'connector'
-              name?: string
-              source: TemplatePipelineRole
-              target: TemplatePipelineRole
-          }
-        | null
+    /** The first join; null when the pipelines are not joined (one pipeline, or side by side) */
+    join: TemplatePlanJoin | null
+    /** Every join; missing from engines before several joins */
+    joins?: TemplatePlanJoin[]
+    /** The workflow runs once as soon as it is made */
+    startOnCreate?: boolean
 }
 
-export interface TemplatePreview {
-    params: ClimatePredictionParams | null
+export interface TemplatePreview<P = ClimatePredictionParams> {
+    params: P | null
     setup: {
         id: number
         name: string
@@ -661,12 +693,106 @@ export interface TemplatePreview {
     warnings: TemplateIssue[]
 }
 
-export interface WorkflowTemplateSetup {
+export interface WorkflowTemplateSetup<P = ClimatePredictionParams> {
     template: string
-    params: ClimatePredictionParams
+    params: P
     editedPipelines: Array<{
         role: TemplatePipelineRole
         id: string
         name: string
     }>
 }
+
+// ============================================================
+// CHAP onboarding template: dataset → review → evaluations → routine predictions
+// ============================================================
+
+export const CHAP_ONBOARDING_TEMPLATE = 'chap-onboarding'
+
+export interface Dhis2Recipients {
+    users: string[]
+    userGroups: string[]
+}
+
+/** A climate column computed by an Open Geo Service pipeline into a table, read straight from it. */
+export interface OnboardingClimateColumn {
+    name: string
+    label?: string
+    /** The Open Geo Service pipeline that writes the column's table */
+    pipelineId: string
+    tableId: string
+    collection: string
+    reducer?: string
+    /** Also kept in DHIS2: the data element, and the pipeline that delivers it there */
+    dhis2?: { dataElementId: string; pipelineId: string }
+}
+
+export interface OnboardingEvaluation {
+    modelIds: Array<number | string>
+    nPeriods: number
+    nSplits: number
+    stride: number
+    futureWeatherProvider: string
+}
+
+export interface OnboardingPrediction {
+    predictionSetupId: number
+    periodsAhead: number
+    recentPeriods: number
+    cronExpr: string | null
+}
+
+export interface OnboardingParams {
+    name: string
+    description?: string
+    periodType: 'WEEKLY' | 'MONTHLY'
+    orgUnit: { level?: number; ids: string[] }
+    /** The periods the dataset covers, as DHIS2 period ids */
+    history: { start: string; end: string }
+    disease: {
+        column: string
+        dataItemId: string
+        label?: string
+        /** Pulled from a connected instance first; otherwise already in staging */
+        pull?: { routeCode: string; orgUnitMatch?: 'id' | 'code' }
+    }
+    climate: OnboardingClimateColumn[]
+    /** More columns already in staging, e.g. population */
+    covariates: Array<{ name: string; dataItemId: string }>
+    reviewData: boolean
+    /** Null: onboarding ends once the dataset is in CHAP */
+    evaluation: OnboardingEvaluation | null
+    /** Set once a prediction setup is chosen: the workflow then predicts on a schedule */
+    prediction: OnboardingPrediction | null
+    notify: { modellers: Dhis2Recipients; onFailure: Dhis2Recipients }
+}
+
+/** A configured CHAP model, as choosing columns and models needs it (GET /chap/models). */
+export interface ChapModel {
+    id: number
+    name: string
+    displayName: string
+    description: string | null
+    /** "week", "month" or "any" */
+    supportedPeriodType: string | null
+    covariates: string[]
+    additionalContinuousCovariates: string[]
+    target: string
+    archived: boolean
+}
+
+/** A backtest setting with CHAP's default (GET /chap/backtest-parameters). */
+export interface BacktestParameter {
+    name: string
+    label: string
+    description: string
+    default: number | string
+    type: string
+    minimum?: number | null
+}
+
+/** One row per org unit and period, as CHAP stored the dataset; null for a missing value. */
+export type ChapDatasetRow = {
+    time_period: string
+    location: string
+} & Record<string, string | number | null>

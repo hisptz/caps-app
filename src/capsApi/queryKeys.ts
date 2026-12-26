@@ -14,6 +14,19 @@ export const capsKeys = {
 
     evaluations: () => [...capsKeys.all, 'evaluations'] as const,
 
+    chap: {
+        models: () => [...capsKeys.all, 'chap', 'models'] as const,
+        backtestParameters: (periodType: string) =>
+            [
+                ...capsKeys.all,
+                'chap',
+                'backtest-parameters',
+                periodType,
+            ] as const,
+        datasetRows: (datasetId: number | undefined) =>
+            [...capsKeys.all, 'chap', 'dataset-rows', datasetId] as const,
+    },
+
     predictionSetup: (id: number | undefined) =>
         [...capsKeys.all, 'prediction-setup', id] as const,
 

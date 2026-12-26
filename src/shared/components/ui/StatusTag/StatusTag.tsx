@@ -27,6 +27,8 @@ const statusConfig: Record<
     WAITING: { neutral: true },
     FIRED: { positive: true },
     NOT_MET: { neutral: true },
+    AWAITING_APPROVAL: { neutral: true },
+    REJECTED: { negative: true },
 }
 
 export const StatusTag: React.FC<StatusTagProps> = ({ status }) => {
