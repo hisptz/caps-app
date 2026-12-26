@@ -1,3 +1,9 @@
+# [2.9.0](https://github.com/hisptz/caps-app/compare/v2.8.0...v2.9.0) (2026-12-26)
+
+### Features
+
+- add ReviewStep and StagesStep components for onboarding workflow ([f0a5911](https://github.com/hisptz/caps-app/commit/f0a59115ed26caf6d1c50ebedb2dad84a93fc932))
+
 # [2.8.0](https://github.com/hisptz/caps-app/compare/v2.7.2...v2.8.0) (2026-12-17)
 
 ### Features
